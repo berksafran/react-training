@@ -1,0 +1,12 @@
+[
+  { "id": "r01", "name": "Ayşe Yılmaz", "email": "ayse.yilmaz@example.com", "role": "engineer", "department": "Frontend" },
+  { "id": "r02", "name": "  Mehmet Demir  ", "email": "mehmet.demir@example.com", "role": "manager", "department": "Backend" },
+  { "id": "r03", "name": "Zeynep Kaya", "email": "zeynep.kaya@example.com", "role": "designer" },
+  { "id": "r04", "name": "İlker Öztürk", "email": "ilker.ozturk@example.com", "role": "engineer", "department": "" },
+  { "id": "r05", "name": "Can Erdoğan", "email": "can.erdogan@example.com", "role": "intern", "department": "Frontend" },
+  null,
+  "Cem Aslan",
+  { "id": "r08", "name": "Şule Aydın", "role": "engineer", "department": "Backend" },
+  { "id": "r09", "name": 42, "email": "kayit42@example.com", "role": "engineer", "department": "Mobil" },
+  { "id": "r10", "name": "Çağla Şahin", "email": "cagla.sahin@example.com", "role": "product", "department": "Ürün" }
+]

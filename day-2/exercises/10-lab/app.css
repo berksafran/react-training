@@ -1,0 +1,27 @@
+/* MotifUI'nin bileşenleri motif-ui katmanında. Bizim her şeyimiz app katmanına gider: sonra gelir ve kazanır. */
+@layer motif-ui, app;
+
+@layer app {
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: var(--theme-color-text-primary, #11151c);
+    background: #f6f7f9;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--theme-color-semantic-primary-primary-500, #0b4f8a);
+    outline-offset: 2px;
+  }
+}
+
+@layer app {
+  .empty-state {
+    padding: 32px;
+    text-align: center;
+    color: #5b6474;
+    background: #fff;
+    border: 1px dashed #e3e6eb;
+    border-radius: 10px;
+  }
+}

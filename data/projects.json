@@ -1,0 +1,16 @@
+{
+  "m01": [
+    { "id": "p01", "name": "Ekip Dizini", "role": "Teknik Sorumlu" },
+    { "id": "p02", "name": "Tasarım Sistemi", "role": "Katkıda Bulunan" }
+  ],
+  "m02": [{ "id": "p03", "name": "Kimlik Servisi", "role": "Geliştirici" }],
+  "m03": [{ "id": "p02", "name": "Tasarım Sistemi", "role": "Tasarımcı" }],
+  "m04": [{ "id": "p01", "name": "Ekip Dizini", "role": "Ürün Sahibi" }],
+  "m05": [
+    { "id": "p01", "name": "Ekip Dizini", "role": "Takım Lideri" },
+    { "id": "p04", "name": "Performans İzleme", "role": "Danışman" }
+  ],
+  "m08": [{ "id": "p02", "name": "Tasarım Sistemi", "role": "Sorumlu Tasarımcı" }],
+  "m11": [{ "id": "p03", "name": "Kimlik Servisi", "role": "Takım Lideri" }],
+  "m17": [{ "id": "p01", "name": "Ekip Dizini", "role": "Geliştirici" }]
+}

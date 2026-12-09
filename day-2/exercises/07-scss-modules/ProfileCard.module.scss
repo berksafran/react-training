@@ -1,0 +1,9 @@
+@use 'design' as d;
+
+// TODO: kartın stilleri, design/ klasöründeki token'lar ve mixin'lerle.
+// Bileşenin ihtiyaç duyduğu sınıflar: .card, .inactive, .avatar, .name, .title
+// Ekip kuralları: !important yok, @import yok, nesting yalnızca durumlar için (&:hover, &:focus-within).
+
+.card {
+  padding: d.$space;
+}

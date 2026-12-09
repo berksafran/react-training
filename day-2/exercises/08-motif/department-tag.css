@@ -1,0 +1,14 @@
+/*
+ * Tasarım, kalın yazılı ve köşeleri az yuvarlak departman etiketleri istiyor. Bu kod çalışıyor, ama ekip
+ * kurallarını çiğniyor: her yerde !important ve MotifUI'nin iç sınıf adlarına bağlı seçiciler.
+ *
+ * TODO: cascade katmanlarıyla yeniden yazım.
+ * - katman sırası: önce MotifUI'nin katmanı (motif-ui), sonra bizim app adlı katmanımız
+ * - @layer app içinde tek bir basit .department-tag kuralı
+ * - !important yok, .mtf-… seçicileri yok
+ */
+.mtf-Chip.mtf-Chip--sm.department-tag {
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}

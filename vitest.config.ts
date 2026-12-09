@@ -1,0 +1,67 @@
+import react from '@vitejs/plugin-react';
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { configDefaults, defineConfig } from 'vitest/config';
+import type { TestProjectInlineConfiguration } from 'vitest/config';
+
+// Every day has two projects with the same tests:
+//   dayN           -> what participants work on      (npm run dayN)
+//   dayN-solutions -> reference solutions, all green  (npm run dayN:solutions)
+// A solution sits in its exercise's solution/ folder; scripts/sync-solution-tests.mjs copies the exercise's tests
+// there. Solutions are shared at the end of each day, so a solutions project is only registered once one exists.
+
+type Kind = 'exercises' | 'solutions';
+
+// Solutions are type-checked on their own, so unfinished exercises do not count against them.
+const tsconfig = (kind: Kind) => (kind === 'exercises' ? './tsconfig.json' : './tsconfig.solutions.json');
+
+// Exercises run every test outside solution/; solutions run only the copies inside it.
+function files(kind: Kind, pattern: string) {
+  return kind === 'exercises'
+    ? { include: [`**/${pattern}`], exclude: [...configDefaults.exclude, '**/solution/**'] }
+    : { include: [`*/solution/**/${pattern}`], exclude: configDefaults.exclude };
+}
+
+function day1(kind: Kind): TestProjectInlineConfiguration {
+  return {
+    test: {
+      name: kind === 'exercises' ? 'day1' : 'day1-solutions',
+      root: 'day-1/exercises',
+      ...files(kind, '*.test.{js,ts}'),
+      globalSetup: ['../../vitest.global-setup.js'],
+      typecheck: { enabled: true, ...files(kind, '*.test-d.ts'), tsconfig: tsconfig(kind) },
+    },
+  };
+}
+
+// Day 2 renders React components in jsdom with Testing Library.
+function day2(kind: Kind): TestProjectInlineConfiguration {
+  return {
+    plugins: [react()],
+    test: {
+      name: kind === 'exercises' ? 'day2' : 'day2-solutions',
+      // Only CSS Modules are compiled, so tests see the class names a stylesheet really defines.
+      // Plain stylesheets (MotifUI themes) are skipped: jsdom cannot parse modern CSS such as @layer.
+      css: { include: [/\.module\.scss$/] },
+      root: 'day-2/exercises',
+      ...files(kind, '*.test.{ts,tsx}'),
+      environment: 'jsdom',
+      setupFiles: ['../shared/setup-tests.ts'],
+      typecheck: { enabled: true, ...files(kind, '*.test-d.ts'), tsconfig: tsconfig(kind) },
+    },
+  };
+}
+
+const solutions = (day: string) =>
+  readdirSync(`${day}/exercises`).some((exercise) => existsSync(join(day, 'exercises', exercise, 'solution')));
+
+export default defineConfig({
+  test: {
+    projects: [
+      day1('exercises'),
+      ...(solutions('day-1') ? [day1('solutions')] : []),
+      day2('exercises'),
+      ...(solutions('day-2') ? [day2('solutions')] : []),
+    ],
+  },
+});

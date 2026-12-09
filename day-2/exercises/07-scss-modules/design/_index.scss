@@ -1,0 +1,3 @@
+// Bütün design klasörü için tek giriş noktası: `@use 'design' as d;` ile d.$space, d.focus-ring() … gelir.
+@forward 'tokens';
+@forward 'mixins';
