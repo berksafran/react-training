@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ekip Dizini · 1. Gün</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Ekip Dizini</h1>
+        <p class="app-sub">1. gün mini uygulaması: React yok, DOM elle güncelleniyor.</p>
+      </header>
+
+      <form class="controls" id="controls">
+        <label class="field">
+          <span>Ara</span>
+          <input type="search" name="query" placeholder="İsim veya unvan" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Departman</span>
+          <select name="department">
+            <option>Tümü</option>
+            <option>Frontend</option>
+            <option>Backend</option>
+            <option>Mobil</option>
+            <option>Tasarım</option>
+            <option>Ürün</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sıralama</span>
+          <select name="sort">
+            <option value="asc">A → Z</option>
+            <option value="desc">Z → A</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="onlyActive" checked /> Yalnızca aktifler</label>
+        <label class="check"><input type="checkbox" name="simulateError" /> Sunucu hatası simüle et</label>
+      </form>
+
+      <p class="status" id="status" role="status"></p>
+      <ul class="list" id="list"></ul>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
