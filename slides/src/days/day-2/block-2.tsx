@@ -58,8 +58,6 @@ export const block2: Slide[] = [
 │       └── FavoriteButton
 └── EmptyState`}</pre>
     ),
-    notes:
-      'State aşağıda olunca, değiştiğinde yalnızca o küçük parça render olur: sabahki demoda yıldızın yalnızca kartı yanıp söndürmesi bundan. Aşırı bölmenin de bedeli var: her prop bir sözleşme, beş katman prop taşımak yarının konusu (prop drilling).',
   }),
   codeSlide({
     id: 'props',
@@ -99,8 +97,6 @@ export function MemberCard({ member, onSelect, children }: MemberCardProps) {
       { line: 11, text: 'çocuk yukarıya yalnızca fonksiyonla haber verir', tone: 'info', from: 2, to: 2 },
       { line: 4, text: '? → isteğe bağlı', tone: 'info', from: 3 },
     ],
-    notes:
-      'Dünkü Pick ve Omit burada işe yarar: MemberCard’a bütün Member yerine Pick<Member, "id" | "name" | "title"> vermek bileşenin neye ihtiyacı olduğunu belgeler. Callback adları on ile başlar: onSelect, onChange. Kart, tıklanınca ne olacağını bilmez: onu çağıranın işi.',
   }),
   codeSlide({
     id: 'children',
@@ -136,8 +132,6 @@ type PanelProps = {
       { line: 11, text: 'derlenmez: string bir ReactElement değil', tone: 'bad', from: 2 },
       { line: 12, text: 'geçerli: sayı da bir ReactNode', tone: 'good', from: 2 },
     ],
-    notes:
-      'Kompozisyon: Panel çerçeveyi çizer, içeriği çağıran belirler. Bu yüzden Panel’in Favoriler’den haberi yok, her yerde kullanılabilir. children’ı ReactNode yazmak neredeyse her zaman doğru seçim; ReactElement, bir JSX elemanı şart olduğunda.',
   }),
   codeSlide({
     id: 'events',
@@ -168,8 +162,6 @@ export function QuickSearch({ onSearch }: { onSearch: (text: string) => void }) 
       { line: 3, text: 'yoksa tarayıcı formu gönderip sayfayı yeniler', tone: 'bad', from: 1, to: 1 },
       { line: 10, text: 'satır içinde tip yazmaya gerek yok: çıkarılır', tone: 'good', from: 2 },
     ],
-    notes:
-      'Tipi bulmanın en kolay yolu: handler’ı önce satır içinde yazıp event’in üzerine fareyle gelmek, editör tipi gösterir. Sonra dışarı çıkarırken o tipi kullanın. ChangeEvent<HTMLInputElement>, MouseEvent<HTMLButtonElement> aynı kalıpta.',
   }),
   codeSlide({
     id: 'conditional',
@@ -199,8 +191,6 @@ function MemberStatus({ member }: { member: Member }) {
       { line: 9, text: 'var ya da yok: &&', tone: 'info', from: 2, to: 2 },
       { line: 10, text: 'null: hiçbir şey çizme', tone: 'info', from: 3 },
     ],
-    notes:
-      'React null, undefined, true ve false’u çizmez. Ama 0’ı ve boş metni çizer: bir sonraki slayt bunun üzerine.',
   }),
   predictSlide({
     id: 'zero-trap',
@@ -230,8 +220,6 @@ return (
         </p>
       </>
     ),
-    notes:
-      'React Native’de bu hata uygulamayı çökertir: metin bir Text bileşeninin dışında kalıyor. Bazı ekipler && yerine her zaman ternary kullanmayı kural yapar. 04’ün ilk görevi bu hata.',
   }),
   codeSlide({
     id: 'request-view',
@@ -266,8 +254,6 @@ function RequestView({ state, onRetry }: { state: RequestState<Member[]>; onRetr
       { line: 10, text: 'başarılı ama boş: ayrı bir durum', tone: 'info', from: 2, to: 2 },
       { line: 12, text: 'yeni bir durum eklenirse derleme hatası', tone: 'good', from: 3 },
     ],
-    notes:
-      'Boş liste en sık unutulan ekran. Tasarımcıdan dört durumun da tasarımını isteyin: yükleniyor, hata, boş, dolu. role="status" ve role="alert" testlerin de bu ekranları bulma yolu.',
   }),
   codeSlide({
     id: 'keys',
@@ -297,8 +283,6 @@ function RequestView({ state, onRetry }: { state: RequestState<Member[]>; onRetr
       </ul>
     ),
     sideWidth: 'wide',
-    notes:
-      'key prop olarak bileşene geçmez: MemberCard içinde props.key undefined. Eksik key’de React konsola uyarı basar; index key’de basmaz, bu yüzden daha sinsidir. Sonraki slaytta canlı.',
   }),
   demoSlide({
     id: 'key-bug',
@@ -307,8 +291,6 @@ function RequestView({ state, onRetry }: { state: RequestState<Member[]>; onRetr
     lead: 'Notlar input’ların içinde, React’in değil DOM’un elinde. Sırayı ters çevirelim.',
     steps: 1,
     render: () => <KeyBugDemo />,
-    notes:
-      'Önce sor: “ters çevirince notlar ne olur?” Solda isimler yer değiştirir ama notlar yerinde kalır: React, 0 numaralı satırı aynı satır sanıyor, yalnızca adını güncelliyor. Sağda satırlar notlarıyla birlikte taşınır. Sonra “İlk kişiyi kaldır”: solda React sonuncu satırı siliyor. Kırmızı satırlar notun yanlış kişide kaldığını gösterir. 05 bu hatanın alıştırması.',
   }),
   compareSlide({
     id: 'first-state',
@@ -367,8 +349,6 @@ function FavoriteButton() {
         State, render’lar arasında hatırlanan değerdir. Onu değiştirmenin tek yolu setter: setter çağrılınca React bileşeni yeniden render eder.
       </p>
     ),
-    notes:
-      'Lint bu hatayı yakalıyor: react-hooks/immutability “Cannot reassign variable after render completes”. 06’da önce lint’i çalıştırmalarını iste. Önceki değere bağlı güncellemeyi (setIsFavorite(value => !value)) ve neden daha güvenli olduğunu yarın konuşacağız.',
   }),
   statementSlide({
     id: 'state-home',
@@ -380,8 +360,6 @@ function FavoriteButton() {
       </>
     ),
     sub: 'Favori yalnızca kartı ilgilendiriyorsa kartta yaşar. Üst bileşen de favori sayısını göstermek isterse state bir kat yukarı taşınır. Lab’de tam olarak bunu yapacaksınız.',
-    notes:
-      'Sabahki demoya bağla: favori kartın içindeydi, yıldız yalnızca kartı render etti. App favori sayısını gösterseydi favoriler App’e taşınır ve her yıldız bütün listeyi render ederdi. İkisi de doğru olabilir: ihtiyaç belirler.',
   }),
   exerciseSlide({
     id: 'ex-03-06',
@@ -424,7 +402,5 @@ function FavoriteButton() {
         ],
       },
     ],
-    notes:
-      '12.15’te 05’i birlikte konuş: index key’in neden sorun olduğunu bir katılımcıya anlattır. 12.30’da öğle arası.',
   }),
 ];

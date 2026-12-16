@@ -45,7 +45,6 @@ function add(a: number, b: number) {
       { line: 5, text: 'number[]: n zaten string', from: 4 },
       { line: 7, text: 'dönüş tipi: number', from: 5 },
     ],
-    notes: 'const ile tanımlanan string’in tipi literal: "Ayşe". let ile tanımlanınca string olurdu, çünkü değişebilir. Editörde üzerine gelerek tipi görmeyi göster.',
   }),
   codeSlide({
     id: 'strict',
@@ -73,8 +72,6 @@ function getCity(member: Member) {
       { line: 7, text: "'member.address' is possibly 'undefined'.", tone: 'bad', from: 0, to: 0 },
       { line: 11, text: 'string', tone: 'good', from: 1 },
     ],
-    notes:
-      'tsconfig’de "strict": true; strictNullChecks, noImplicitAny ve diğerlerini açar. Repoda ayrıca noUncheckedIndexedAccess açık: members[0] tipi Member | undefined olur.',
   }),
   codeSlide({
     id: 'literal-union',
@@ -97,7 +94,6 @@ sortNames(['Ayşe', 'Mehmet'], 'ascending');
     annotations: [
       { line: 9, text: "'\"ascending\"' is not assignable to 'SortDirection'", tone: 'bad', from: 2 },
     ],
-    notes: 'string yerine izinli değerlerin listesi. Editör otomatik tamamlama da veriyor. Yazım hatası çalışma zamanına kalmıyor.',
   }),
   codeSlide({
     id: 'intersection',
@@ -166,8 +162,6 @@ type Preview = Pick<Member, 'id' | 'name'>;
         </aside>
       </>
     ),
-    notes:
-      'interface’in yanlış olduğunu söylemiyoruz: sınıflar ve kütüphane tiplerini genişletmek için anlamlı. Bizim kodumuzda tutarlılık için tek bir yazım seçtik.',
   }),
   codeSlide({
     id: 'generics-identity',
@@ -246,8 +240,6 @@ team.data[0]?.name;
 `,
     focus: ['3-6', '8-10', '1,12-13'],
     annotations: [{ line: 13, text: 'string | undefined', from: 2 }],
-    notes:
-      'Dikkat: getJson<Member[]> derleyiciye verdiğimiz bir söz. Sunucunun gerçekten Member[] döndürdüğünü kimse kontrol etmiyor. Bu bloğun sonunda tam bu konuya geleceğiz.',
   }),
   codeSlide({
     id: 'generics-constraint',
@@ -272,7 +264,6 @@ findById([{ name: 'Ayşe' }], 'm01');
       { line: 5, text: 'T en az id: string taşımalı', tone: 'info', from: 1, to: 1 },
       { line: 9, text: 'id alanı yok: derlenmez', tone: 'bad', from: 2 },
     ],
-    notes: 'Kısıt iki şeyi birden sağlıyor: gövde içinde item.id güvenle okunuyor ve dönüş tipi { id: string } değil, kaydın kendi tipi kalıyor.',
   }),
   codeSlide({
     id: 'generics-keyof',
@@ -377,7 +368,6 @@ function formatValue(value: string | number) {
         </div>
       </div>
     ),
-    notes: 'Önce formatValue(" Ayşe ") ve formatValue(12) çağrılarını düşünelim. İlkinde trim çalışır. İkincisinde if koşulu false olur, string olasılığı elenir ve toFixed çalışır.',
   }),
   codeSlide({
     id: 'is-keyword',
@@ -413,7 +403,6 @@ function isMember(value: unknown): value is Member {
         </div>
       </div>
     ),
-    notes: 'Önce is’in çalışma zamanında hiçbir şey yapmadığını vurgula: fonksiyon sadece boolean döndürür. is, derleyiciye yazılmış bir sözdür. Neden gerekli: typeof kontrolünü bir fonksiyona taşıdığımızda TypeScript fonksiyonun içini çağıran taraf için takip etmez. Dönüş tipinin boolean olması yetmez, is ile bu bilgi dışarı taşınır. Sonraki slayt bunu örnekle gösterir.',
   }),
   codeSlide({
     id: 'is-in-example',
@@ -449,7 +438,6 @@ function isMember(value: Member | string): value is Member {
         </div>
       </div>
     ),
-    notes: 'İlk adım: value iki tipten biri. İkinci adım: gövde sıradan bir boolean üretir, typeof kontrolü string olasılığını eler. Üçüncü adım: is ile yazılan dönüş tipi bu kanıtı derleyiciye söz olarak bildirir. TypeScript gövdeyi söz ile karşılaştırmaz, bu yüzden gövdenin sözle tutarlı olması yazanın sorumluluğunda.',
   }),
   codeSlide({
     id: 'type-predicate',
@@ -482,8 +470,6 @@ const present = list.filter((m) => m !== undefined);
       { line: 11, text: 'Derlenir, ama her değere true der', tone: 'bad', from: 2, to: 2 },
       { line: 15, text: 'TS 5.5+: Member[]', tone: 'good', from: 3 },
     ],
-    notes:
-      'İlk adım: Girdi zaten Member veya string. typeof kontrolü string olasılığını elediğinde Member kalır. İkinci adım: displayName’e bir Member ve ardından bir string vererek iki yolu anlat. TypeScript çağrının sonucuna göre argümanın tipini daraltır. Üçüncü adım: Girdisi 42 olan bir unknown değişkenini alwaysTrue ile kontrol edince sonuç true olur ve TypeScript if kolunda değişkeni Member kabul eder. Dışarıdan gelen unknown değerlerde gerekli alanları ve tiplerini kontrol etmek bu yüzden önemli. Son adım: TypeScript 5.5’ten beri filtredeki basit undefined kontrolünden tip koşulunu çıkarabilir.',
   }),
   codeSlide({
     id: 'type-guard',
@@ -522,7 +508,6 @@ const memberName = getMemberName(raw);
       { line: 16, text: 'raw: Member', tone: 'good', from: 2, to: 2 },
       { line: 23, text: 'memberName: Ayşe', tone: 'good', from: 3 },
     ],
-    notes: 'Type guard’ın doğruluğu size kalmış: value is Member diye söz verdiniz, kontrolleri eksik yazarsanız TS sizi uyarmaz. Bu yüzden testleri var.',
   }),
   codeSlide({
     id: 'never',
@@ -552,7 +537,6 @@ function assertNever(value: never): never {
       { line: 1, text: "'product' yeni eklendi", tone: 'info', from: 1 },
       { line: 8, text: "Argument of type '\"product\"' is not assignable to parameter of type 'never'.", tone: 'bad', from: 1 },
     ],
-    notes: 'Tüm durumlar ele alınınca default dalında role’ün tipi never olur. Biri eksikse kalan değer never’a atanamaz ve derleme kırılır. Çalışma zamanında da hata fırlatır.',
   }),
   codeSlide({
     id: 'discriminated-union',
@@ -582,7 +566,6 @@ function describe(state: RequestState) {
       { line: 11, text: 'burada yalnızca data var', tone: 'good', from: 1, to: 1 },
       { line: 12, text: 'burada yalnızca message var', tone: 'good', from: 2 },
     ],
-    notes: 'isLoading, isError, data, error diye dört ayrı state yerine tek bir state. 4. günde servis katmanında aynı modeli kullanacağız.',
   }),
   codeSlide({
     id: 'utility-types',
@@ -613,7 +596,6 @@ function applyPatch(member: Member, patch: MemberPatch): Member {
       { line: 9, text: 'kayıt formu: id sunucudan gelir', tone: 'info', from: 2 },
       { line: 10, text: 'güncelleme: her alan opsiyonel', tone: 'info', from: 3 },
     ],
-    notes: 'Member’a alan eklenince türeyen tipler kendiliğinden güncellenir. Elle kopyalanan tipler ise eskir.',
   }),
   compareSlide({
     id: 'runtime-validation',
@@ -652,7 +634,6 @@ const members = Array.isArray(raw)
       annotations: [{ line: 7, text: 'Member[]', tone: 'good' }],
     },
     footer: <p>TypeScript derlemeden sonra silinir. Dışarıdan gelen veriyi çalışma zamanında doğruluyoruz: type guard ile ya da Zod gibi bir şema ile (bonus alıştırma).</p>,
-    notes: '/api/raw/members gerçekten bozuk kayıtlar döndürüyor: 6. kayıt null. Lab’da bu veriyle çalışacağız.',
   }),
   exerciseSlide({
     id: 'ex-07-09',
@@ -689,6 +670,5 @@ const members = Array.isArray(raw)
       },
     ],
     tip: <>*.test-d.ts dosyaları tip testleridir: kodu çalıştırmaz, tsc ile derleyip tipleri karşılaştırır.</>,
-    notes: '09’da roleLabel bitince shared/team.ts dosyasında Role’e yeni bir değer eklemelerini iste: derleyicinin hangi satırı gösterdiğini görsünler, sonra geri alsınlar.',
   }),
 ];

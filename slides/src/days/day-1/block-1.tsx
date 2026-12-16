@@ -14,8 +14,6 @@ export const intro: Slide[] = [
     heading: 'Modern JavaScript, Fonksiyonel Programlama ve Strict TypeScript',
     sub: 'Veri işleme, referans davranışı, asenkron işlemler ve tip güvenliği için ortak bir temel.',
     meta: ['09.00–17.00', '11 alıştırma ve 1 lab', 'Gün sonu quiz'],
-    notes:
-      'Kendini tanıt, eğitimin 5 gün sürdüğünü ve her günün bir öncekinin üzerine kurulduğunu söyle. Bugün React yok: React’in üstünde durduğu dili sağlamlaştırıyoruz.',
   }),
   listSlide({
     id: 'agenda',
@@ -28,7 +26,6 @@ export const intro: Slide[] = [
       <span className="agenda-row"><b>15.15</b> Lab: eski bir veri modülünü dönüştürme</span>,
       <span className="agenda-row"><b>16.45</b> Gün sonu quiz</span>,
     ],
-    notes: 'Molalar: 10.30, 12.30 (öğle), 15.00. Her blok kısa anlatım ve hemen ardından alıştırma şeklinde ilerliyor.',
   }),
   codeSlide({
     id: 'install',
@@ -53,8 +50,6 @@ npm install
       { line: 3, text: 'repoyu indirip klasörüne girer', tone: 'info', from: 1 },
       { line: 4, text: 'tüm paketleri kurar, birkaç dakika sürebilir', tone: 'info', from: 2 },
     ],
-    notes:
-      'Node eskiyse: nvm kullananlar repo klasöründe nvm install ve nvm use. Kurum ağında npm install takılırsa sorun genelde proxy ya da registry ayarıdır: npm config get registry ile bakılır. Kurulumu biten bir sonraki slayttaki doctor ile kontrol etsin.',
   }),
   codeSlide({
     id: 'setup',
@@ -74,8 +69,6 @@ npm run api
       { line: 2, text: 'Testleri izleme modunda başlatır', tone: 'info', from: 1 },
       { line: 3, text: 'Mock API: localhost:4000', tone: 'info', from: 2 },
     ],
-    notes:
-      'Herkes doctor’ı çalıştırsın, ✗ gören el kaldırsın. Sorunlu olanlarla mola arasında ilgilen, grubu bekletme. day1 komutu ilk anda kırmızılarla dolu bir ekran gösterecek: bu beklenen durum.',
   }),
   listSlide({
     id: 'how-exercises-work',
@@ -88,8 +81,6 @@ npm run api
       <>Hedef kırmızıdan yeşile. Test adları Türkçe: ne beklendiğini onlardan okuyoruz.</>,
       <>Çözümler gün sonunda <code>git pull</code> ile her alıştırmanın <code>solution/</code> klasörüne gelir.</>,
     ],
-    notes:
-      'Sadece bir klasörü çalıştırmak için: npm run day1 -- 01. Çözüm klasörü ayrı olduğu için git pull çakışma çıkarmaz. Kimse kendi dosyasını kaybetmez.',
   }),
 ];
 
@@ -149,8 +140,6 @@ console.log(i);
         <code>let</code> ve <code>const</code> yalnızca tanımlandıkları <code>{'{ }'}</code> bloğunun içinde yaşar. <code>for (let i …)</code> ile tanımlanan <code>i</code> döngüye aittir: döngü bitince ortadan kalkar, dışarıdan okumaya çalışmak <code>ReferenceError</code> verir. <code>var</code> ise bloğu tanımaz, bütün fonksiyona aittir. Bu yüzden döngüden sonra da yaşamaya devam eder.
       </p>
     ),
-    notes:
-      'Soldaki ikinci var name aynı değişkeni yeniden bildiriyor, hata da vermiyor. Sağda döngü içindeki const name ayrı bir değişken. let/const blok kapsamlıdır: { } dışına çıkmaz.',
   }),
   predictSlide({
     id: 'hoisting-function',
@@ -176,8 +165,6 @@ function greet(name) {
         </p>
       </>
     ),
-    notes:
-      'Önce odaya sor: hata verir mi? Çoğu kişi ReferenceError bekler. Bu hoisting’in işe yarayan yüzü. Sıradaki slayt aynı şeyin değişkenlerdeki hâli: orada sonuç bu kadar iyi değil.',
   }),
   predictSlide({
     id: 'hoisting',
@@ -203,7 +190,6 @@ let project = 'Ekip Dizini';
         </p>
       </>
     ),
-    notes: 'Önce odaya sor: ilk satır ne yazar? Fonksiyon örneğinden sonra çoğu kişi Frontend der. Değişkende yalnızca bildirim taşınır, değer taşınmaz; var’ın sessizce undefined vermesi asıl tehlike.',
   }),
   demoSlide({
     id: 'var-loop',
@@ -212,8 +198,6 @@ let project = 'Ekip Dizini';
     heading: 'Döngüde setTimeout: konsola ne yazılır?',
     steps: eventLoopSteps('var'),
     render: (step) => <EventLoopDemo mode="var" step={step} />,
-    notes:
-      '1) Kodu göster, tahmin iste: cevabı açmadan önce birkaç kişiye sor. 2) Çıktı: 3, 3, 3. 3–7) Neden: sağdaki panel çalışma zamanının içi. Her tur setTimeout callback’i kuyruğa bırakıyor, döngü bitince stack boşalıyor, event loop callback’leri ancak o zaman stack’e alıyor. O anda tek i’nin değeri 3. Vurgu: callback değeri değil değişkeni okur, ve okuduğu an döngüden sonradır.',
   }),
   demoSlide({
     id: 'let-loop',
@@ -222,8 +206,6 @@ let project = 'Ekip Dizini';
     heading: 'Aynı döngü, let ile: konsola ne yazılır?',
     steps: eventLoopSteps('let'),
     render: (step) => <EventLoopDemo mode="let" step={step} />,
-    notes:
-      '1) Yine tahmin iste: zamanlama hiç değişmedi, callback’ler yine döngüden sonra çalışacak. 2) Çıktı: 0, 1, 2. 3–5) Kuyruk ve event loop aynı. Değişen tek şey bellek: her turun kendi i’si var. Alıştırma 02’nin son sorusu bu hatayı düzeltmek.',
   }),
   statementSlide({
     id: 'const-rule',
@@ -239,7 +221,6 @@ let project = 'Ekip Dizini';
       </>
     ),
     sub: 'Bir değişkeni const görünce okuyan kişi bilir: bu isim başka bir şeye bağlanmayacak. Kodu okumak kolaylaşır.',
-    notes: 'Bu kural 2. gün ESLint ile zorunlu hale gelecek (no-var, prefer-const). Lab sonunda kuralları göstereceğiz.',
   }),
   predictSlide({
     id: 'const-not-frozen',
@@ -284,7 +265,6 @@ console.log(ayse.name);
         Sayı, string, boolean gibi <strong>primitive</strong> değerler kopyalanır. Nesne ve diziler ise <strong>referansla</strong> taşınır: <code>copy</code> yeni bir nesne değil, aynı nesnenin adresi.
       </p>
     ),
-    notes: 'Sonraki slaytta aynı kodun bellekte neye karşılık geldiğini adım adım çizeceğiz.',
   }),
   demoSlide({
     id: 'memory-basic',
@@ -369,7 +349,6 @@ console.log(a === b, a === c);
         ]}
       />
     ),
-    notes: 'Okları göster: === nesnelerde içeriğe değil, okun gittiği yere bakar. React’in değişikliği algılama biçimi tam olarak bu.',
   }),
   predictSlide({
     id: 'reference-equality',
@@ -483,8 +462,6 @@ console.log(ayse.skills);
         />
       );
     },
-    notes:
-      'Çözüm: değiştirdiğin her seviyeyi kopyala: { ...ayse, skills: [...ayse.skills, "Go"] }. Tamamen bağımsız bir kopya gerekiyorsa structuredClone (bonus alıştırma).',
   }),
   statementSlide({
     id: 'react-bridge',
@@ -497,7 +474,6 @@ console.log(ayse.skills);
         <Pill tone="bad">members.push(yeni)</Pill> <span>→</span> <Pill tone="good">[...members, yeni]</Pill>
       </p>
     ),
-    notes: '3. günde useState ile birebir bu hatayı canlı göreceğiz. Şimdilik kuralı bilmek yeterli.',
   }),
   codeSlide({
     id: 'closure',
@@ -528,7 +504,6 @@ counter.count;
       { line: 12, text: 'undefined', tone: 'good', from: 5 },
     ],
     side: (step) => <ClosureSide step={step} />,
-    notes: 'createCounter bittiği halde count yaşamaya devam ediyor, çünkü döndürülen fonksiyonlar onu referans alıyor. Bu, gizli state’in en basit hali.',
   }),
   predictSlide({
     id: 'closure-snapshot',
@@ -560,7 +535,6 @@ console.log('şu an:', count);
         </p>
       </>
     ),
-    notes: 'İki soru: hangi satır önce yazılır, yazılan değer ne? setTimeout senkron kodun bitmesini bekler.',
   }),
   compareSlide({
     id: 'arrow-template',
@@ -619,7 +593,6 @@ function formatMember({ name, department }) {
       { line: 7, text: "lead: 'Ayşe' · others: ['Mehmet', 'Zeynep']", tone: 'info', from: 2, to: 2 },
       { line: 9, text: 'parametrede destructuring', tone: 'info', from: 3 },
     ],
-    notes: 'Parametrede destructuring, 2. gündeki props kullanımının birebir aynısı: function Card({ name, title }) { ... }',
   }),
   codeSlide({
     id: 'spread-rest',
@@ -647,7 +620,6 @@ sum(1, 2, 3);
       { line: 8, text: 'rest: kalan argümanlar dizi olur', tone: 'info', from: 2 },
       { line: 11, text: 'numbers = [1, 2, 3] → 6', tone: 'info', from: 2 },
     ],
-    notes: 'Spread’de sıra önemli: sonra yazılan kazanır. Aynı üç nokta, sağda açar (spread), solda/parametrede toplar (rest).',
   }),
   codeSlide({
     id: 'modules',
@@ -664,8 +636,6 @@ export const DEFAULT_PAGE_SIZE = 20;
 import { sortByName, DEFAULT_PAGE_SIZE } from './team-utils.js';
 `,
     focus: ['1-2', '4'],
-    notes:
-      'Default export’u import eden herkes istediği ismi verebilir, bu da arama ve refactor’u zorlaştırır. Next.js sayfaları default export ister: 4. günde göreceğiz.',
   }),
   codeSlide({
     id: 'optional-chaining',
@@ -766,8 +736,6 @@ console.log(count > 0 && \`\${count} sonuç\`);
         ],
       },
     ],
-    notes:
-      'İlk testte "Cannot assign to read only property" hatası gelecek: bu kasıtlı. Test girdiyi Object.freeze ile donduruyor, mutasyon anında yakalanıyor. 10.20’de durumu sor, 10.30’da molaya çık.',
   }),
 ];
 

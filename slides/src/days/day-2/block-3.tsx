@@ -46,8 +46,6 @@ export const block3: Slide[] = [
         <span>hazır bileşenler ve ortak token’lar</span>
       </span>,
     ],
-    notes:
-      'Doğru tek bir cevap yok, ekip standardı var: bileşenin kendi stili SCSS Modules ile, ortak bileşenler ve renkler tasarım sisteminden. CSS-in-JS kütüphanelerinin çoğu Server Component’lerle uyumsuz, 4. günde bu önemli olacak.',
   }),
   compareSlide({
     id: 'css-modules',
@@ -104,8 +102,6 @@ export function ProfileCard({ member }: Props) {
         Derleme sırasında her sınıfa benzersiz bir ad verilir. Başka bir dosyadaki <code>.card</code> ile asla çakışmaz.
       </p>
     ),
-    notes:
-      'Dosya adı .module.scss ile bitmeli, yoksa sınıflar global olur. Vite, sass paketi kurulu olduğu için SCSS’i ayarsız derler. Sınıf adlarını birleştirmek için clsx gibi küçük kütüphaneler de var, filter(Boolean).join(" ") aynı işi görüyor.',
   }),
   codeSlide({
     id: 'scss-features',
@@ -140,8 +136,6 @@ $accent: #0b4f8a;
       { line: 11, text: '@use: isim alanıyla içeri al, @import değil', tone: 'good', from: 3, to: 3 },
       { line: 14, text: 'nesting yalnızca durumlar için, tek kat', tone: 'info', from: 4 },
     ],
-    notes:
-      '@import Sass’ta artık kullanımdan kalkıyor: her şeyi global yapar ve aynı dosyayı birden çok kez yükleyebilir. @use her dosyayı bir kez yükler ve isim alanı verir (d.$space). Derin nesting, CSS’te derin selector zinciri demek: override etmesi zor, bir sonraki konunun sorunu tam da bu.',
   }),
   codeSlide({
     id: 'motif-setup',
@@ -175,8 +169,6 @@ createRoot(document.getElementById('root')!).render(
       { line: 7, text: 'bileşenlere ortak ayarları sağlar', tone: 'info', from: 1, to: 1 },
       { line: 3, text: 'bizim stillerimiz en son', tone: 'info', from: 2 },
     ],
-    notes:
-      'Paket zaten kurulu (npm install @motif-ui/react). Bileşen stilleri JS ile birlikte geliyor, ayrıca CSS import etmeye gerek yok; yalnızca tema dosyası. Dokümantasyonu bir sekmede açık tutmalarını iste: Chip’in prop’larını oradan okuyacaklar.',
   }),
   codeSlide({
     id: 'motif-chip',
@@ -208,8 +200,6 @@ export function DepartmentTag({ department }: { department: Department }) {
       { line: 11, text: 'dünkü bonus: eksik departman = derleme hatası', tone: 'good', from: 2, to: 2 },
       { line: 14, text: 'label prop’u: children değil', tone: 'info', from: 3 },
     ],
-    notes:
-      'ComponentProps<typeof Chip> her React bileşeninin prop tipini verir. MotifUI bir sonraki sürümde yeni bir variant eklerse tipimiz kendiliğinden güncellenir. Chip metni children ile değil label ile alıyor: bunu dokümantasyondan okumak gerekiyor, alıştırmanın amacı da bu.',
   }),
   codeSlide({
     id: 'tokens',
@@ -241,8 +231,6 @@ export function DepartmentTag({ department }: { department: Department }) {
       { line: 10, text: 'papyrus’ta kendiliğinden kiremit rengi', tone: 'good', from: 2, to: 2 },
       { line: 13, text: 'sabit renk: tema değişse de kırmızı', tone: 'bad', from: 3 },
     ],
-    notes:
-      'İki katman var: temel renkler (bluetheme-500) ve anlamlı adlar (primary-500). Biz her zaman anlamlı adı kullanırız: “primary” yarın maviden turuncuya dönebilir, kodumuz değişmez. Token adlarını görmek için node_modules/@motif-ui/react/dist/themes/default-theme.css ya da DevTools’ta Computed sekmesi. Bonusta avatar renklerini bu token’lardan alıp papyrus temasıyla değiştiklerini görecekler.',
   }),
   demoSlide({
     id: 'cascade-order',
@@ -251,8 +239,6 @@ export function DepartmentTag({ department }: { department: Department }) {
     lead: 'Aynı özellik için birden fazla kural varsa tarayıcı yukarıdan aşağı bakar, ilk fark bulduğu basamakta karar verir.',
     steps: 5,
     render: (step) => <CascadeLadder step={step} />,
-    notes:
-      'Merdiveni yukarıdan aşağı anlat: tarayıcı her basamağa bakar, eşitse bir alttakine geçer. “Neden benim stilim çalışmıyor?” sorusunun cevabı bu sıralamada. Satır içi stil !important olmadıkça katmandan da seçici gücünden de güçlüdür; React’te style={{ }} bu yüzden yalnızca çalışma anında hesaplanan değerler için: avatarın rengi gibi. Katmanda dikkat: !important katman sırasını tersine çevirir, bu yüzden ekip kuralı hiç kullanmamak. Seçici gücünü sayı olarak göstermeye gerek yok, sıralamayı bilmeleri yeter: tek bir id, kaç sınıf yazılırsa yazılsın sınıflardan güçlüdür. Bir sonraki slayttaki canlı demo bu sıralamanın üst yarısını tarayıcıda gösterecek.',
   }),
   demoSlide({
     id: 'layer-demo',
@@ -261,8 +247,6 @@ export function DepartmentTag({ department }: { department: Department }) {
     lead: 'Etiketin köşelerini düzleştirmek ve rengini değiştirmek istiyoruz.',
     steps: layerDemoSteps,
     render: (step) => <LayerDemo step={step} />,
-    notes:
-      'Her adımda önce sor: “etiket hangi renkte olacak?” Sağdaki “Kazanan” satırı tarayıcının hesapladığı gerçek değer. 1. adım: seçici gücü (specificity), iki sınıf bir sınıfı yener. 2. adım: !important çalışır ama bir silahlanma yarışı başlatır. 3. adım: katmanlar arasında seçici gücüne bakılmaz, yalnızca sıraya. 4. adım: katmansız stil hepsini yener. Bu yüzden eski global CSS’leri de bir katmana koymak gerekir: @layer legacy, motif-ui, app.',
   }),
   codeSlide({
     id: 'layer-practice',
@@ -303,8 +287,6 @@ export function DepartmentTag({ department }: { department: Department }) {
       </ul>
     ),
     sideWidth: 'wide',
-    notes:
-      'Neden iç sınıf adı yok: .mtf-Chip--pill MotifUI’nin iç detayı, bir sonraki sürümde değişebilir. Kendi className’imizi verip onu hedeflemek bir sözleşme. Son madde ilginç bir ayrıntı: MotifUI içinde bir !important olsaydı, bizim app katmanındaki !important onu yenemezdi. 08’de !important dolu bir dosyayı bu düzene çevirecekler.',
   }),
   compareSlide({
     id: 'ref-prop',
@@ -365,8 +347,6 @@ export function SearchField(props: Props) {
       </p>
     ),
     revealRight: true,
-    notes:
-      'forwardRef çalışmaya devam ediyor, ama ileride kaldırılacak; eski kütüphanelerde görmeye devam edecekler. ComponentPropsWithoutRef<"input"> bir input’un aldığı her şey, ref hariç. useId: sabahki htmlFor="note" sorununun çözümü; aynı bileşen sayfada iki kez çizilse de id’ler çakışmaz, sunucuda ve tarayıcıda aynı çıkar (4. günde önemli).',
   }),
   codeSlide({
     id: 'focus-management',
@@ -401,8 +381,6 @@ export function TeamToolbar({ onSearch }: { onSearch: (text: string) => void }) 
       { line: 13, text: 'ref, SearchField üzerinden input’a ulaşır', tone: 'info', from: 1, to: 1 },
       { line: 8, text: 'odak, temizlenen kutuya geri döner', tone: 'good', from: 3 },
     ],
-    notes:
-      'Temizle’ye basan klavye kullanıcısı odağı kaybetmesin: aksi hâlde Tab’e baştan başlar. Ref değeri değişince render olmaz; yarın useRef ile useState farkını ayrıntılı göreceğiz. Burada input uncontrolled: değeri DOM tutuyor, biz yalnızca ref ile siliyoruz.',
   }),
   exerciseSlide({
     id: 'ex-07-09',
@@ -441,6 +419,5 @@ export function TeamToolbar({ onSearch }: { onSearch: (text: string) => void }) 
         Chip’in prop’ları için <a href="https://docs.motif-ui.com/">docs.motif-ui.com</a>
       </>
     ),
-    notes: '14.55’te 08’in CSS’ini birlikte gözden geçir: katman sırası neden dosyanın en başında? 15.00’te mola.',
   }),
 ];

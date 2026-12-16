@@ -35,8 +35,6 @@ export const block4: Slide[] = [
       <><code>buildDirectory</code>: geçerli kayıtların Türkçe sıralı listesi ve kaç kaydın elendiği. Ham girdi hiç değişmiyor.</>,
       <>Kurallar: yalnızca <code>const</code>, saf fonksiyonlar, <code>interface</code> yerine <code>type</code>, <code>any</code> yok.</>,
     ],
-    notes:
-      'Akış: önce 15 dakika birlikte eski koda, ham veriye, hedef tiplere ve lint kurallarına bakıyoruz; sonra 75 dakika lab. Burada yalnızca ne yapılacağını göster, ayrıntılar sonraki slaytlarda.',
   }),
   codeSlide({
     id: 'legacy',
@@ -72,8 +70,6 @@ export function buildDirectory(list) {
       { line: 10, text: "'intern' → roleLabel: undefined", tone: 'bad', from: 4, to: 4 },
       { line: 14, text: 'Türkçe sıralamayı bozar', tone: 'bad', from: 5 },
     ],
-    notes:
-      'Önce odaya sor: bu fonksiyonda kaç sorun görüyorsunuz? Sonra adım adım göster. "String kayıt" ("Cem Aslan") da ilginç: if (!item) geçer, item.name undefined olur, trim patlar.',
   }),
   listSlide({
     id: 'raw-data',
@@ -123,7 +119,6 @@ function buildDirectory(raw: unknown): {
       { line: 10, text: 'geçersizse null: neden değil, yalnızca sonuç', tone: 'info', from: 1, to: 1 },
       { line: 12, text: 'girdi unknown: hiçbir şeye güvenmiyoruz', tone: 'good', from: 2 },
     ],
-    notes: 'Kötü kayıtları sessizce atmıyoruz, kaç tanesinin elendiğini sayıyoruz. Nedenleriyle raporlamak isteyen için iyi bir genişletme: Rejection tipi bir discriminated union olur. buildDirectory içinde filter((e) => e !== null) TS 5.5+ ile doğrudan DirectoryEntry[] döndürüyor: type predicate slaydına bağla.',
   }),
   codeSlide({
     id: 'eslint',
@@ -151,7 +146,6 @@ rules: {
       { line: 4, text: 'interface değil type', tone: 'info' },
       { line: 5, text: 'any değil unknown', tone: 'info' },
     ],
-    notes: 'Kurulumu ve editör entegrasyonunu 2. gün yapacağız. Bugün sadece kuralların ne yakaladığını görüyoruz. Lab bitince npm run day1:lint kendi kodlarında temiz çıkmalı.',
   }),
   exerciseSlide({
     id: 'ex-lab',
@@ -179,8 +173,6 @@ rules: {
       },
     ],
     tip: <>Eski kodun lint sonucunu görmek için <code>npm run day1:legacy-lint</code></>,
-    notes:
-      'İlk 10 dakikayı sadece legacy kodu okumaya ve testleri anlamaya ayırmalarını öner. 16.35’te bitmeyenler için çözümü birlikte gözden geçir, 16.45’te quiz.',
   }),
   codeSlide({
     id: 'bonus-groupby',
@@ -208,8 +200,6 @@ groupBy(team, (m) => m.department);
 // }
 `,
     annotations: [{ line: 7, text: 'gruplama anahtarını üreten fonksiyon', tone: 'info' }],
-    notes:
-      'Zor kısım fonksiyonun gövdesi değil, imzası: hem eleman tipi hem anahtar tipi generic olmalı. İpucu gerekirse: K extends PropertyKey. Object.groupBy sonucu prototipsiz bir nesne döndürür; test bu yüzden sonucu yayarak karşılaştırıyor.',
   }),
   codeSlide({
     id: 'bonus-structured-clone',
@@ -234,8 +224,6 @@ copy.address.city = 'Ankara';
 console.log(ayse.address.city);
 `,
     annotations: [{ line: 8, text: "'Ankara': adres nesnesi paylaşılıyor", tone: 'bad' }],
-    notes:
-      'Bunu sığ kopya demosunda gördüler, burada yalnızca hatırlatma. Alıştırmadaki cloneMember bilerek spread ile başlıyor, test kırmızı. Fonksiyon içeren bir nesnede structuredClone DataCloneError fırlatır: derin kopya her şeyi çözmez.',
   }),
   codeSlide({
     id: 'bonus-debounce',
@@ -263,8 +251,6 @@ input.addEventListener('input', (event) => {
 // ayşe → istek
 `,
     annotations: [{ line: 11, text: 'yalnızca bu istek gerekli', tone: 'good' }],
-    notes:
-      'Closure burada zamanlayıcının kimliğini çağrılar arasında saklamak için gerekiyor. 3. günde aynı fikri useDebounce hook’u olarak React’e taşıyacağız.',
   }),
   codeSlide({
     id: 'bonus-satisfies',
@@ -308,11 +294,6 @@ console.log(typeof labels.engineer); // 'string'
         </div>
       </div>
     ),
-    notes: [
-      'Önce `literal.engineer` üzerine gelin. Editör `readonly engineer: "Mühendis"` gösterir. `as const` yalnızca derleme sırasında etki eder.',
-      'Sonra `checked` içinden `designer` alanını silin veya etiketini bir sayı yapın. TypeScript iki durumda da hata verir. `satisfies` ifadenin tipini `Record<Role, string>` olarak yeniden tanımlamadan uyumluluğunu denetler.',
-      'Birlikte kullanımda `const example: Label = "Tasarımcı"` tip hatası verir. `as const` kaldırıldığında atama geçer. Konsol çıktısı iki durumda da `string` olur. Bonus alıştırmada aynı tekniği `departmentColors.ts` dosyasına uygulayın.',
-    ].join('\n\n'),
   }),
   codeSlide({
     id: 'bonus-zod',
@@ -346,7 +327,6 @@ if (result.success) {
       { line: 12, text: 'isActive yok → success: false, nedeniyle birlikte', tone: 'bad', from: 2, to: 2 },
       { line: 15, text: 'result.data: Project', tone: 'good', from: 3 },
     ],
-    notes: 'safeParse hata fırlatmaz, sonuç nesnesi döndürür: 4. gündeki API hata yanıtlarına benzer bir model. Bonusta aynı yaklaşımla Member şeması yazılıyor.',
   }),
   codeSlide({
     id: 'bonus-abort',
@@ -372,8 +352,6 @@ fetch('/api/members?delay=5000', { signal: AbortSignal.timeout(2000) });
       { line: 6, text: "istek iptal edildi → 'AbortError'", tone: 'info', from: 0, to: 0 },
       { line: 9, text: "2 sn dolunca → 'TimeoutError'", tone: 'info', from: 1 },
     ],
-    notes:
-      'Bonusta fetchWithTimeout yazılıyor. 4. günde aynı araçla race condition’ı önleyeceğiz: kullanıcı yeni arama yaptığında eski isteği iptal etmek.',
   }),
   listSlide({
     id: 'recap',
@@ -401,6 +379,5 @@ fetch('/api/members?delay=5000', { signal: AbortSignal.timeout(2000) });
         </a>
       </p>
     ),
-    notes: 'Quiz ekranı: #/quiz/day-1. Aynı tuşlarla ilerler: → cevabı açar, bir daha → sonraki soru.',
   }),
 ];

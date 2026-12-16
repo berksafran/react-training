@@ -80,7 +80,6 @@ function countSkills(members) {
 `,
     },
     footer: <p>Saf fonksiyon test edilebilir, tekrar kullanılabilir ve React’in render modeline uyar.</p>,
-    notes: 'Soldaki fonksiyonu iki kez çağırırsan farklı sonuç alırsın. Sağdakini bin kez çağır, hep aynı.',
   }),
   codeSlide({
     id: 'nested-update',
@@ -108,7 +107,6 @@ const moved = {
       { line: 9, text: 'yeni üye', tone: 'good', from: 1 },
       { line: 10, text: "yeni adres, district: 'Kadıköy' korunur", tone: 'good', from: 1 },
     ],
-    notes: 'skills dizisine dokunmadık: moved.skills === member.skills. Bu bilinçli: değişmeyen veri paylaşılır, bellek ve karşılaştırma ucuz kalır.',
   }),
   codeSlide({
     id: 'array-methods',
@@ -137,7 +135,6 @@ const allActive = members.every((m) => m.isActive);
       { line: 10, text: 'true: en az biri', from: 3 },
       { line: 11, text: 'false: Mehmet aktif değil', from: 4 },
     ],
-    notes: 'Hepsi yeni değer döndürür, hiçbiri members’ı değiştirmez. find’ın undefined dönebildiğini TS bloğunda tip olarak göreceğiz.',
   }),
   demoSlide({
     id: 'reduce',
@@ -146,7 +143,6 @@ const allActive = members.every((m) => m.isActive);
     lead: 'Her turda bir önceki sonucu (acc) alır, yenisini döndürür.',
     steps: 5,
     render: (step) => <ReduceTable step={step} />,
-    notes: 'Burada acc’i de mutasyonsuz büyütüyoruz: her turda yeni nesne. Alıştırma 04’te countByDepartment birebir bu.',
   }),
   demoSlide({
     id: 'sort-vs-tosorted',
@@ -199,7 +195,6 @@ const allActive = members.every((m) => m.isActive);
         ]}
       />
     ),
-    notes: 'React state’inde sort çağırmak klasik hata: liste sıralanır ama referans aynı kaldığı için React fark etmez.',
   }),
   codeSlide({
     id: 'copying-methods',
@@ -234,7 +229,6 @@ members.toReversed();
       { line: 14, text: 'yerinde', tone: 'bad' },
       { line: 15, text: 'yeni dizi', tone: 'good' },
     ],
-    notes: 'ES2023 ile geldiler, Node 20+ ve tüm güncel tarayıcılarda var. Kural: React state’inde hep sağ sütun.',
   }),
   predictSlide({
     id: 'turkish-strings',
@@ -259,7 +253,6 @@ console.log(names.toSorted(byName));
         Varsayılan dönüşüm İngilizce kurallarla çalışır. Kullanıcıya dönük her arama ve sıralamada dili belirtiyoruz: <code>toLocaleLowerCase('tr')</code>, <code>localeCompare(b, 'tr')</code>.
       </p>
     ),
-    notes: '"ilker" araması "İLKER"i bulamıyorsa sebep bu. Alıştırma 04’te searchMembers ve sortByName testleri Türkçe harflerle yazıldı.',
   }),
   compareSlide({
     id: 'async-await',
@@ -312,7 +305,6 @@ try {
         <code>fetch</code> yalnızca <strong>ağ hatasında</strong> reject olur. 404 ve 500 de birer yanıttır: durumu siz kontrol etmelisiniz.
       </p>
     ),
-    notes: 'Odadaki çoğunluk "catch çalıştı" der. Bu en yaygın fetch hatası.',
   }),
   codeSlide({
     id: 'fetch-json',
@@ -339,7 +331,6 @@ export async function fetchJson(url) {
       { line: 10, text: 'durumu kontrol et, anlamlı hata fırlat', tone: 'good', from: 1, to: 1 },
       { line: 4, text: 'çağıran taraf status’a göre karar verebilir', tone: 'info', from: 2 },
     ],
-    notes: 'Çağıran kod try/catch ile error instanceof HttpError ve error.status === 404 ayrımını yapabilir. Alıştırma 05’te getMemberSafe bu ayrımı yapıyor.',
   }),
   demoSlide({
     id: 'async-waterfall',
@@ -347,7 +338,6 @@ export async function fetchJson(url) {
     title: 'Birbirine bağlı olmayan istekler birbirini beklemesin',
     steps: 3,
     render: (step) => <AsyncWaterfall step={step} />,
-    notes: 'Animasyon gerçek zamanlı: her istek 600 ms. Alıştırma 05’teki test, paralel olmayan çözümü süreyi ölçerek yakalıyor.',
   }),
   predictSlide({
     id: 'promise-all-fail',
@@ -398,7 +388,6 @@ console.log(results.length);
       },
     ],
     tip: <>API’yi tarayıcıda denemek için <code>npm run api</code> → <code>localhost:4000/api/members?delay=1500</code></>,
-    notes: 'Testler API’nin kendi kopyasını başlatıyor, npm run api açık olmasa da çalışır. 05’te paralellik testi süre ölçüyor: sıralı yazılan çözüm kırmızı kalır.',
   }),
   demoSlide({
     id: 'mini-app',
@@ -407,7 +396,6 @@ console.log(results.length);
     lead: 'Mantık saf fonksiyonda, DOM’u ise main.js elle güncelliyor. Yarın React bu ikinci kısmı devralacak.',
     steps: MINI_APP_STEPS,
     render: (step) => <MiniAppPreview step={step} />,
-    notes: 'Her adım formun bir durumunu ve ekranda görülmesi gereken sonucu gösteriyor. Katılımcılar fonksiyonu bitirince localhost:5173’te aynısını görmeli. main.js’in geri kalanını kısaca kaydır: renderMember, hata durumu, yükleniyor durumu. Ne kadar kodun sadece DOM’u senkron tutmaya gittiğine dikkat çek.',
   }),
   exerciseSlide({
     id: 'ex-06',
@@ -430,6 +418,5 @@ console.log(results.length);
       },
     ],
     tip: <>Uygulamadaki "Sunucu hatası simüle et" kutusuyla hata durumunu da görelim.</>,
-    notes: 'Uygulama localhost:5173’te açılır. API, Vite sunucusunun içinde çalışıyor; ayrı terminal gerekmez.',
   }),
 ];

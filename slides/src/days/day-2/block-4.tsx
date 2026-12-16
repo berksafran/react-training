@@ -35,8 +35,6 @@ export const block4: Slide[] = [
       <>Favoriler ve başlıkta favori sayısı. Hiç favori yokken sayı görünmesin.</>,
       <>Konsolda tek bir key uyarısı bile olmasın.</>,
     ],
-    notes:
-      'Önce testi okumalarını iste: hangi rolleri ve adları aradığı, bileşen yapısını da büyük ölçüde belirliyor. Düzen stilleri (TeamDirectory.module.scss) hazır, kartın stili onlara ait.',
   }),
   codeSlide({
     id: 'lab-state',
@@ -62,8 +60,6 @@ export function TeamDirectory({ members }: { members: Member[] }) {
       { line: 4, text: 'kart seçer, panel gösterir', tone: 'info', from: 1, to: 1 },
       { line: 5, text: 'kartta değil burada: başlık sayıyı gösteriyor', tone: 'good', from: 2 },
     ],
-    notes:
-      'Favori sabah kartın içindeydi, lab’de yukarı çıkıyor: başlığın favori sayısını bilmesi gerekiyor, filtre değişince kart ekrandan kalkıp geri gelse de favori kaybolmamalı. Kart bu kez yalnızca isFavorite ve onToggleFavorite props’u alıyor. Seçili kişi için selectedId tutmak, Member nesnesinin kendisini tutmaktan daha güvenli: kaynak veri değişirse eski kopya ekranda kalmaz.',
   }),
   codeSlide({
     id: 'lab-derived',
@@ -87,8 +83,6 @@ const selected = members.find((member) => member.id === selectedId);
       { line: 3, text: 'her render’da yeniden hesaplanır: ayrı state değil', tone: 'good', from: 0, to: 0 },
       { line: 9, text: 'id’den bulunur', tone: 'good', from: 1 },
     ],
-    notes:
-      'Filtrelenmiş listeyi ayrı bir state’te tutup useEffect ile senkronlamak en sık görülen hatalardan: iki kaynak birbirinden kopar. Yarın “You Might Not Need an Effect” başlığında ayrıntılı. 20 kişilik bir listeyi her render’da süzmek mikrosaniyeler sürer.',
   }),
   exerciseSlide({
     id: 'ex-lab',
@@ -117,8 +111,6 @@ const selected = members.find((member) => member.id === selectedId);
       },
     ],
     tip: <>Testler ve lab ayrı terminallerde. Lab: <code>localhost:5173</code></>,
-    notes:
-      'İlk 10 dakika: testi okuyup state’leri kâğıda yazmaları. 16.35’te bitmeyenler için çözümü birlikte gözden geçir (10-lab/solution, gün sonunda main’e gelecek). 16.45’te quiz.',
   }),
   codeSlide({
     id: 'bonus-skeleton',
@@ -150,8 +142,6 @@ export function SkeletonList({ count = 3 }: { count?: number }) {
       { line: 5, text: 'index key burada sorun değil: liste hiç değişmiyor', tone: 'good', from: 1, to: 1 },
       { line: 14, text: 'şekil ve animasyon hazır', tone: 'info', from: 2 },
     ],
-    notes:
-      'Animasyon için prefers-reduced-motion’a saygı: hareketten rahatsız olan kullanıcılar işletim sisteminde bunu kapatabiliyor. Önce kendi bileşenini, sonra MotifUI’ninkini yazıp karşılaştırsınlar: ne kadar kod kazandılar, neyi kontrol edemez oldular?',
   }),
   codeSlide({
     id: 'bonus-avatar',
@@ -179,8 +169,6 @@ const DEPARTMENT_COLORS = {
       { line: 7, text: 'template literal tipi: yalnızca tema token’ları', tone: 'type', from: 1, to: 1 },
       { line: 9, text: 'ekran okuyucu baş harfleri değil adı okur', tone: 'info', from: 2 },
     ],
-    notes:
-      'Template literal tipi dünkü konuların bir adım ötesi: değerin bir kalıba uymasını şart koşuyor. "#ff0000" yazan derleme hatası alır. Papyrus bonusuyla birlikte denediklerinde avatar renkleri de değişecek.',
   }),
   codeSlide({
     id: 'bonus-theme',
@@ -209,8 +197,6 @@ export function ThemeSwitch() {
       { line: 1, text: '?url: dosyanın içeriği değil, adresi', tone: 'info', from: 0, to: 0 },
       { line: 8, text: 'aynı token’ları yeniden tanımlar, sonra geldiği için kazanır', tone: 'info', from: 1 },
     ],
-    notes:
-      'Soru: kendi SCSS kartınızın rengi de değişti mi? Renkleri token’dan aldıysanız evet, sabit renk yazdıysanız hayır. Bu bonusun asıl dersi bu.',
   }),
   listSlide({
     id: 'recap',
@@ -252,6 +238,5 @@ export function ThemeSwitch() {
         </a>
       </p>
     ),
-    notes: 'Quiz ekranı: #/quiz/day-2. Aynı tuşlarla ilerler: → cevabı açar, bir daha → sonraki soru.',
   }),
 ];
