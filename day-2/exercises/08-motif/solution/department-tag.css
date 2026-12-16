@@ -1,0 +1,13 @@
+/*
+ * Katman sırası: sonraki katmandaki kural, seçici gücü ne olursa olsun önceki katmandaki her kuralı yener.
+ * MotifUI bütün bileşen stillerini motif-ui katmanında tutar, bu yüzden bizimkiler ondan sonraki bir katmana gider.
+ */
+@layer motif-ui, app;
+
+@layer app {
+  .department-tag {
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+}

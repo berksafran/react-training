@@ -1,0 +1,45 @@
+@use '../design' as d;
+
+.card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: d.$space;
+  align-items: center;
+  padding: d.$space;
+  background: #fff;
+  border: 1px solid d.$line;
+  border-radius: d.$radius;
+
+  // Nesting yalnızca aynı elemanın durumları için: tek kat, kolay override edilir.
+  &:focus-within {
+    @include d.focus-ring;
+  }
+}
+
+.inactive {
+  opacity: 0.55;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: d.$accent;
+}
+
+.name {
+  @include d.truncate;
+  margin: 0;
+  font-size: 16px;
+  color: d.$ink;
+}
+
+.title {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: d.$mute;
+}
