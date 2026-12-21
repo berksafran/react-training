@@ -1,6 +1,6 @@
 # Kurumsal React Eğitimi
 
-Beş gün boyunca tek bir uygulamayı, bir **ekip dizinini** adım adım büyüteceğiz. Bu repo eğitimde gereken her şeyi içeriyor: alıştırmalar, testler, örnek veri ve yerel bir mock API. Her günün akışı ve alıştırmaları o günün README'sinde: [1. gün](day-1/README.md), [2. gün](day-2/README.md).
+Beş gün boyunca tek bir uygulamayı, bir **ekip dizinini** adım adım büyüteceğiz. Bu repo eğitimde gereken her şeyi içeriyor: alıştırmalar, testler, örnek veri ve yerel bir mock API. Her günün akışı ve alıştırmaları o günün README'sinde: [1. gün](day-1/README.md), [2. gün](day-2/README.md), [3. gün](day-3/README.md).
 
 ## Eğitimden önce
 
@@ -42,6 +42,10 @@ Beş günün bütün paketleri bu kurulumla geliyor; eğitim sırasında yeniden
 | `npm run day2:lab` | 2. günün lab uygulamasını açar |
 | `npm run day2:lint` | Kodu ekip standartlarına ve React hook kurallarına göre kontrol eder |
 | `npm run day2:format` | 2. günün alıştırmalarını Prettier ile biçimlendirir |
+| `npm run day3` | 3. günün alıştırma testlerini izleme modunda çalıştırır |
+| `npm run day3:lab` | 3. günün lab uygulamasını açar |
+| `npm run day3:lint` | Kodu ekip standartlarına ve React hook kurallarına göre kontrol eder |
+| `npm run day3:format` | 3. günün alıştırmalarını Prettier ile biçimlendirir |
 
 Çözümler geldikten sonra:
 
@@ -51,6 +55,8 @@ Beş günün bütün paketleri bu kurulumla geliyor; eğitim sırasında yeniden
 | `npm run day1:app:solution` | Mini uygulamanın çözümünü açar |
 | `npm run day2:solutions` | Aynı testleri 2. günün çözümleri üzerinde çalıştırır |
 | `npm run day2:lab:solution` | 2. gün lab'inin çözümünü açar |
+| `npm run day3:solutions` | Aynı testleri 3. günün çözümleri üzerinde çalıştırır |
+| `npm run day3:lab:solution` | 3. gün lab'inin çözümünü açar |
 
 ## Repo yapısı
 

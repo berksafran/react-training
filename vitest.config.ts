@@ -34,16 +34,16 @@ function day1(kind: Kind): TestProjectInlineConfiguration {
   };
 }
 
-// Day 2 renders React components in jsdom with Testing Library.
-function day2(kind: Kind): TestProjectInlineConfiguration {
+// Days 2 and 3 render React components in jsdom with Testing Library.
+function reactDay(day: 2 | 3, kind: Kind): TestProjectInlineConfiguration {
   return {
     plugins: [react()],
     test: {
-      name: kind === 'exercises' ? 'day2' : 'day2-solutions',
+      name: kind === 'exercises' ? `day${day}` : `day${day}-solutions`,
       // Only CSS Modules are compiled, so tests see the class names a stylesheet really defines.
       // Plain stylesheets (MotifUI themes) are skipped: jsdom cannot parse modern CSS such as @layer.
       css: { include: [/\.module\.scss$/] },
-      root: 'day-2/exercises',
+      root: `day-${day}/exercises`,
       ...files(kind, '*.test.{ts,tsx}'),
       environment: 'jsdom',
       setupFiles: ['../shared/setup-tests.ts'],
@@ -60,8 +60,10 @@ export default defineConfig({
     projects: [
       day1('exercises'),
       ...(solutions('day-1') ? [day1('solutions')] : []),
-      day2('exercises'),
-      ...(solutions('day-2') ? [day2('solutions')] : []),
+      reactDay(2, 'exercises'),
+      ...(solutions('day-2') ? [reactDay(2, 'solutions')] : []),
+      reactDay(3, 'exercises'),
+      ...(solutions('day-3') ? [reactDay(3, 'solutions')] : []),
     ],
   },
 });
