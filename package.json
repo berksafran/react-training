@@ -26,7 +26,13 @@
     "day3:lint": "eslint day-3/exercises",
     "day3:format": "prettier --write day-3/exercises",
     "day3:solutions": "node scripts/sync-solution-tests.mjs day-3 && vitest run --project day3-solutions",
-    "day3:lab:solution": "vite day-3/exercises/09-lab/solution"
+    "day3:lab:solution": "vite day-3/exercises/09-lab/solution",
+    "day4": "vitest --project day4",
+    "day4:lab": "node scripts/day4-lab.mjs day-4/exercises/09-lab",
+    "day4:lint": "eslint day-4/exercises",
+    "day4:format": "prettier --write day-4/exercises",
+    "day4:solutions": "node scripts/sync-solution-tests.mjs day-4 && vitest run --project day4-solutions",
+    "day4:lab:solution": "node scripts/day4-lab.mjs day-4/exercises/09-lab/solution"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",

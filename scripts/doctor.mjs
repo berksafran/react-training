@@ -61,6 +61,7 @@ const portFree = (port) =>
 for (const [port, purpose] of [
   [4000, 'mock API'],
   [5173, 'mini uygulama, React örneği ve lab'],
+  [3000, '4. günün Next.js uygulaması'],
 ]) {
   check(`Port ${port} boş (${purpose})`, await portFree(port), `Port ${port} başka bir uygulama tarafından kullanılıyor. O uygulamayı kapatın.`);
 }

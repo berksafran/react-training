@@ -5,7 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/dist/**', 'slides/**'] },
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/.next/**', '**/next-env.d.ts', 'slides/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -25,7 +25,7 @@ export default tseslint.config(
   },
   // Day 2 onwards: the Rules of Hooks and the React Compiler checks, on every React file.
   {
-    files: ['day-2/**/*.{ts,tsx}', 'day-3/**/*.{ts,tsx}'],
+    files: ['day-2/**/*.{ts,tsx}', 'day-3/**/*.{ts,tsx}', 'day-4/**/*.{ts,tsx}'],
     ...reactHooks.configs.flat['recommended-latest'],
   },
 );

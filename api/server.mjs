@@ -28,7 +28,9 @@ function send(res, status, body) {
 function route(pathname, searchParams) {
   if (pathname === '/api/members') {
     const department = searchParams.get('department');
-    const list = department ? team.filter((m) => m.department === department) : team;
+    const query = searchParams.get('q')?.trim().toLocaleLowerCase('tr');
+    const byDepartment = department ? team.filter((m) => m.department === department) : team;
+    const list = query ? byDepartment.filter((m) => m.name.toLocaleLowerCase('tr').includes(query)) : byDepartment;
     return [200, list];
   }
   if (pathname === '/api/departments') {
@@ -96,7 +98,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 4000);
   const { url } = await startApiServer({ port });
   console.log(`Mock API çalışıyor: ${url}`);
-  console.log('  GET /api/members              (?department=Frontend)');
+  console.log('  GET /api/members              (?department=Frontend, ?q=ayşe)');
   console.log('  GET /api/members/:id');
   console.log('  GET /api/members/:id/projects');
   console.log('  GET /api/departments');

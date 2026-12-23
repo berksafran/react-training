@@ -1,6 +1,6 @@
 # Kurumsal React Eğitimi
 
-Beş gün boyunca tek bir uygulamayı, bir **ekip dizinini** adım adım büyüteceğiz. Bu repo eğitimde gereken her şeyi içeriyor: alıştırmalar, testler, örnek veri ve yerel bir mock API. Her günün akışı ve alıştırmaları o günün README'sinde: [1. gün](day-1/README.md), [2. gün](day-2/README.md), [3. gün](day-3/README.md).
+Beş gün boyunca tek bir uygulamayı, bir **ekip dizinini** adım adım büyüteceğiz. Bu repo eğitimde gereken her şeyi içeriyor: alıştırmalar, testler, örnek veri ve yerel bir mock API. Her günün akışı ve alıştırmaları o günün README'sinde: [1. gün](day-1/README.md), [2. gün](day-2/README.md), [3. gün](day-3/README.md), [4. gün](day-4/README.md).
 
 ## Eğitimden önce
 
@@ -46,6 +46,10 @@ Beş günün bütün paketleri bu kurulumla geliyor; eğitim sırasında yeniden
 | `npm run day3:lab` | 3. günün lab uygulamasını açar |
 | `npm run day3:lint` | Kodu ekip standartlarına ve React hook kurallarına göre kontrol eder |
 | `npm run day3:format` | 3. günün alıştırmalarını Prettier ile biçimlendirir |
+| `npm run day4` | 4. günün alıştırma testlerini izleme modunda çalıştırır |
+| `npm run day4:lab` | 4. günün Next.js uygulamasını mock API ile birlikte açar (localhost:3000) |
+| `npm run day4:lint` | Kodu ekip standartlarına ve React hook kurallarına göre kontrol eder |
+| `npm run day4:format` | 4. günün alıştırmalarını Prettier ile biçimlendirir |
 
 Çözümler geldikten sonra:
 
@@ -57,6 +61,8 @@ Beş günün bütün paketleri bu kurulumla geliyor; eğitim sırasında yeniden
 | `npm run day2:lab:solution` | 2. gün lab'inin çözümünü açar |
 | `npm run day3:solutions` | Aynı testleri 3. günün çözümleri üzerinde çalıştırır |
 | `npm run day3:lab:solution` | 3. gün lab'inin çözümünü açar |
+| `npm run day4:solutions` | Aynı testleri 4. günün çözümleri üzerinde çalıştırır |
+| `npm run day4:lab:solution` | 4. gün lab'inin çözümünü açar |
 
 ## Repo yapısı
 
@@ -97,7 +103,7 @@ Her adres iki ek parametre kabul eder. Bu sayede gerçek hayattaki yavaşlık ve
 
 | Adres | İçerik |
 | --- | --- |
-| `GET /api/members` | Ekip listesi (`?department=Frontend` ile süzülebilir) |
+| `GET /api/members` | Ekip listesi (`?department=Frontend` ve isimle `?q=ayşe` ile süzülebilir) |
 | `GET /api/members/:id` | Tek bir üye |
 | `GET /api/members/:id/projects` | Üyenin projeleri |
 | `GET /api/departments` | Departmanlar |

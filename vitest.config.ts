@@ -34,8 +34,8 @@ function day1(kind: Kind): TestProjectInlineConfiguration {
   };
 }
 
-// Days 2 and 3 render React components in jsdom with Testing Library.
-function reactDay(day: 2 | 3, kind: Kind): TestProjectInlineConfiguration {
+// Days 2–4 render React components in jsdom with Testing Library.
+function reactDay(day: 2 | 3 | 4, kind: Kind): TestProjectInlineConfiguration {
   return {
     plugins: [react()],
     test: {
@@ -47,6 +47,8 @@ function reactDay(day: 2 | 3, kind: Kind): TestProjectInlineConfiguration {
       ...files(kind, '*.test.{ts,tsx}'),
       environment: 'jsdom',
       setupFiles: ['../shared/setup-tests.ts'],
+      // Day 4 talks to the mock API: the same private copy day 1 uses.
+      ...(day === 4 ? { globalSetup: ['../../vitest.global-setup.js'] } : {}),
       typecheck: { enabled: true, ...files(kind, '*.test-d.ts'), tsconfig: tsconfig(kind) },
     },
   };
@@ -64,6 +66,8 @@ export default defineConfig({
       ...(solutions('day-2') ? [reactDay(2, 'solutions')] : []),
       reactDay(3, 'exercises'),
       ...(solutions('day-3') ? [reactDay(3, 'solutions')] : []),
+      reactDay(4, 'exercises'),
+      ...(solutions('day-4') ? [reactDay(4, 'solutions')] : []),
     ],
   },
 });

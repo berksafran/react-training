@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: #11151c;
+  background: #f6f7f9;
+}
+
+:focus-visible {
+  outline: 3px solid #0b4f8a;
+  outline-offset: 2px;
+}
+
+a {
+  color: #0b4f8a;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #e3e6eb;
+}
+
+.site-title {
+  margin-right: auto;
+  font-size: 20px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.favorite-count {
+  margin: 0;
+  font-weight: 600;
+  color: #b86e00;
+}
+
+.favorite-icon {
+  padding: 2px 4px;
+  font-size: 22px;
+  line-height: 1;
+  color: #b86e00;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.favorite-text {
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: #0b4f8a;
+  background: #fff;
+  border: 1px solid #0b4f8a;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.favorite-text[aria-pressed='true'] {
+  color: #fff;
+  background: #0b4f8a;
+}
