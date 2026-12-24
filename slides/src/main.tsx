@@ -2,6 +2,7 @@ import '@fontsource-variable/literata';
 import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/jetbrains-mono';
 import './styles/deck.css';
+import './styles/day-3.css';
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';

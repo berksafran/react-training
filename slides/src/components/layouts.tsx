@@ -285,6 +285,29 @@ export type ExerciseTask = {
   todo: string[];
 };
 
+export type ExerciseMode = 'solo' | 'together';
+
+const FLOWS: Record<ExerciseMode, { title?: string; steps: [string, string][] }> = {
+  solo: {
+    steps: [
+      ['Testleri başlatalım', 'Görevin yanındaki komut. İzleme modunda açık kalır.'],
+      ['İşi okuyalım', 'Dosyadaki TODO yorumu ne yapılacağını, test adları beklenen davranışı anlatır.'],
+      ['Kırmızıdan yeşile', 'Her kayıtta testler yeniden çalışır.'],
+      ['Sonraki görev', 'Hepsi yeşilse sıradaki göreve geçelim.'],
+    ],
+  },
+  together: {
+    title: 'Birlikte çözüyoruz',
+    steps: [
+      ['Testi birlikte okuyalım', 'Hangi davranış bekleniyor? Test adları Türkçe.'],
+      ['Neden kırmızı?', 'Önce tahmin: hata nerede, düzeltme ne olmalı?'],
+      ['Klavyede bir gönüllü', 'Oda yönlendiriyor, gönüllü yazıyor.'],
+      ['Yeşil', 'Biri kendi cümleleriyle neyi neden değiştirdiğimizi anlatıyor.'],
+    ],
+  },
+
+};
+
 /**
  * The exercise slide. Left: every task with its folder, the exact files to open, its command and
  * what to do. Right: the same short workflow on every exercise slide.
@@ -297,9 +320,12 @@ export function exerciseSlide(
     day: string;
     tasks: ExerciseTask[];
     tip?: ReactNode;
+    /** solo: everyone works on their own machine. together: the room solves it on the projector. */
+    mode?: ExerciseMode;
   },
 ): Slide {
   const script = base.day.replace('-', '');
+  const flow = FLOWS[base.mode ?? 'solo'];
   const compact = base.tasks.length > 3;
   return {
     ...base,
@@ -348,28 +374,147 @@ export function exerciseSlide(
             ))}
           </ul>
           <div className="exercise-flow">
+            {flow.title && <p className="exercise-flow-title">{flow.title}</p>}
             <ol>
-              <li>
-                <b>Testleri başlatalım</b>
-                <span>Görevin yanındaki komut. İzleme modunda açık kalır.</span>
-              </li>
-              <li>
-                <b>İşi okuyalım</b>
-                <span>Dosyadaki TODO yorumu ne yapılacağını, test adları beklenen davranışı anlatır.</span>
-              </li>
-              <li>
-                <b>Kırmızıdan yeşile</b>
-                <span>Her kayıtta testler yeniden çalışır.</span>
-              </li>
-              <li>
-                <b>Sonraki görev</b>
-                <span>Hepsi yeşilse sıradaki göreve geçelim.</span>
-              </li>
+              {flow.steps.map(([title, text]) => (
+                <li key={title}>
+                  <b>{title}</b>
+                  <span>{text}</span>
+                </li>
+              ))}
             </ol>
             {base.tip && <p className="exercise-tip">{base.tip}</p>}
           </div>
         </div>
       </div>
     ),
+  };
+}
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+/**
+ * A multiple-choice prediction: the room answers at once, then the answer is revealed.
+ * Step 0 = question and options, step 1 = the answer is marked and explained.
+ */
+export function choiceSlide(
+  base: Base &
+    Partial<CodeSpec> & {
+      heading?: ReactNode;
+      lead?: ReactNode;
+      options: ReactNode[];
+      answer: number;
+      explain?: ReactNode;
+    },
+): Slide {
+  return {
+    ...base,
+    kind: 'predict',
+    steps: 2,
+    render: (step) => {
+      const revealed = step >= 1;
+      const options = (
+        <div className="choice-side">
+          <ol className="choice-options">
+            {base.options.map((option, i) => (
+              <li
+                key={i}
+                className={revealed ? (i === base.answer ? 'is-answer' : 'is-wrong') : undefined}
+              >
+                <span className="choice-letter">{LETTERS[i]}</span>
+                <span className="choice-text">{option}</span>
+              </li>
+            ))}
+          </ol>
+          {base.explain && <div className={`predict-explain${revealed ? '' : ' is-hidden'}`}>{base.explain}</div>}
+        </div>
+      );
+      return (
+        <div className={`choice-slide${base.code ? ' has-code' : ''}`}>
+          <Heading lead={base.lead}>{base.heading ?? base.title}</Heading>
+          {base.code ? (
+            <div className="choice-body">
+              <Code
+                code={base.code}
+                lang={base.lang}
+                focus={base.focus}
+                step={step}
+                annotations={base.annotations}
+                filename={base.filename}
+                size={base.size}
+              />
+              {options}
+            </div>
+          ) : (
+            options
+          )}
+        </div>
+      );
+    },
+  };
+}
+
+export type RoundItem = {
+  /** Short label for the summary list. */
+  label: string;
+  prompt: ReactNode;
+  code?: string;
+  lang?: CodeLang;
+  /** Index into the round's choices. */
+  answer: number;
+  why: ReactNode;
+};
+
+/**
+ * A sorting game: one scenario at a time, the room picks one of the choices, then it is revealed.
+ * Two steps per scenario (question, answer). Earlier scenarios stay listed with their answers.
+ */
+export function roundSlide(
+  base: Base & { heading?: ReactNode; lead?: ReactNode; choices: string[]; items: RoundItem[] },
+): Slide {
+  return {
+    ...base,
+    kind: 'predict',
+    steps: base.items.length * 2,
+    render: (step) => {
+      const index = Math.floor(step / 2);
+      const revealed = step % 2 === 1;
+      const item = base.items[index];
+      if (!item) return null;
+      return (
+        <div className="round-slide">
+          <Heading lead={base.lead}>{base.heading ?? base.title}</Heading>
+          <div className="round-body">
+            <div className="round-card">
+              <p className="round-count">
+                {index + 1} / {base.items.length}
+              </p>
+              <div className="round-prompt">{item.prompt}</div>
+              {item.code && <Code code={item.code} lang={item.lang ?? 'tsx'} size="sm" />}
+              <ol className="round-choices">
+                {base.choices.map((choice, i) => (
+                  <li key={choice} className={revealed ? (i === item.answer ? 'is-answer' : 'is-wrong') : undefined}>
+                    <span className="choice-letter">{LETTERS[i] ?? i + 1}</span>
+                    {choice}
+                  </li>
+                ))}
+              </ol>
+              <p className={`round-why${revealed ? '' : ' is-hidden'}`}>{item.why}</p>
+            </div>
+            <ol className="round-history">
+              {base.items.map((past, i) => {
+                const done = i < index || (i === index && revealed);
+                return (
+                  <li key={past.label} className={i === index ? 'is-current' : done ? 'is-done' : undefined}>
+                    <span>{past.label}</span>
+                    <b>{done ? base.choices[past.answer] : ''}</b>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      );
+    },
   };
 }

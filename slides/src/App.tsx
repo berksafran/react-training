@@ -7,9 +7,10 @@ import { parseHash, useHash } from './deck/route';
 import type { DeckDefinition } from './deck/types';
 import { day1 } from './days/day-1';
 import { day2 } from './days/day-2';
+import { day3 } from './days/day-3';
 import { QuizScreen } from './quiz/QuizScreen';
 
-const DECKS: Record<string, DeckDefinition> = { [day1.id]: day1, [day2.id]: day2 };
+const DECKS: Record<string, DeckDefinition> = { [day1.id]: day1, [day2.id]: day2, [day3.id]: day3 };
 const QUIZZES: Record<string, Quiz> = { [day1Quiz.id]: day1Quiz, [day2Quiz.id]: day2Quiz };
 
 export function App() {
