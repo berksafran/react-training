@@ -1,5 +1,6 @@
 import { day1Quiz } from '@quizzes/day-1';
 import { day2Quiz } from '@quizzes/day-2';
+import { day3Quiz } from '@quizzes/day-3';
 import type { Quiz } from '@quizzes/types';
 import { Deck } from './deck/Deck';
 import { Presenter } from './deck/Presenter';
@@ -11,7 +12,11 @@ import { day3 } from './days/day-3';
 import { QuizScreen } from './quiz/QuizScreen';
 
 const DECKS: Record<string, DeckDefinition> = { [day1.id]: day1, [day2.id]: day2, [day3.id]: day3 };
-const QUIZZES: Record<string, Quiz> = { [day1Quiz.id]: day1Quiz, [day2Quiz.id]: day2Quiz };
+const QUIZZES: Record<string, Quiz> = {
+  [day1Quiz.id]: day1Quiz,
+  [day2Quiz.id]: day2Quiz,
+  [day3Quiz.id]: day3Quiz,
+};
 
 export function App() {
   const route = parseHash(useHash());
