@@ -1,0 +1,36 @@
+$accent: #0b4f8a;
+$line: #e3e6eb;
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid $line;
+}
+
+.tab {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #5b6474;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    color: $accent;
+  }
+
+  &[aria-selected='true'] {
+    color: $accent;
+    border-bottom-color: $accent;
+  }
+}
+
+.panel {
+  &:focus-visible {
+    outline-offset: 6px;
+  }
+}
