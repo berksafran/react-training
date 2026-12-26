@@ -12,3 +12,6 @@ coverage/
 # Next.js build output and generated types (day 4 onwards)
 .next/
 next-env.d.ts
+
+# Day 5 first-test: the solution is a test written by hand, not a generated copy
+!day-5/exercises/10-first-test/solution/TeamFilter.test.tsx

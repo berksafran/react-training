@@ -1,0 +1,80 @@
+$accent: #0b4f8a;
+$line: #e3e6eb;
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid $line;
+  border-radius: 10px;
+
+  &:hover {
+    border-color: $accent;
+  }
+}
+
+.selected {
+  border-color: $accent;
+  box-shadow: 0 0 0 2px $accent;
+}
+
+.inactive {
+  opacity: 0.6;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: $accent;
+}
+
+.text {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.name {
+  margin: 0;
+  font-size: 16px;
+
+  button {
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  color: #5b6474;
+}
+
+.favorite {
+  padding: 2px 4px;
+  font-size: 22px;
+  line-height: 1;
+  color: #b86e00;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

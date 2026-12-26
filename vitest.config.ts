@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { configDefaults, defineConfig } from 'vitest/config';
 import type { TestProjectInlineConfiguration } from 'vitest/config';
+import { reactCompiler } from './scripts/react-compiler.mjs';
 
 // Every day has two projects with the same tests:
 //   dayN           -> what participants work on      (npm run dayN)
@@ -34,10 +35,11 @@ function day1(kind: Kind): TestProjectInlineConfiguration {
   };
 }
 
-// Days 2–4 render React components in jsdom with Testing Library.
-function reactDay(day: 2 | 3 | 4, kind: Kind): TestProjectInlineConfiguration {
+// Days 2–5 render React components in jsdom with Testing Library.
+function reactDay(day: 2 | 3 | 4 | 5, kind: Kind): TestProjectInlineConfiguration {
   return {
-    plugins: [react()],
+    // Day 5's 03-compiler exercise is compiled by React Compiler, like an app that turned it on.
+    plugins: [...(day === 5 ? [reactCompiler({ include: /\/03-compiler\// })] : []), react()],
     test: {
       name: kind === 'exercises' ? `day${day}` : `day${day}-solutions`,
       // Only CSS Modules are compiled, so tests see the class names a stylesheet really defines.
@@ -68,6 +70,8 @@ export default defineConfig({
       ...(solutions('day-3') ? [reactDay(3, 'solutions')] : []),
       reactDay(4, 'exercises'),
       ...(solutions('day-4') ? [reactDay(4, 'solutions')] : []),
+      reactDay(5, 'exercises'),
+      ...(solutions('day-5') ? [reactDay(5, 'solutions')] : []),
     ],
   },
 });

@@ -2,7 +2,8 @@
 // Tests are written once, in the exercise folder. Before the solutions are tested, each test file is copied
 // into solution/ with its relative imports rewritten: an import of a file the solution has points at the
 // solution's copy, everything else (shared types, data, unchanged files) points back at the original.
-// The copies are generated and gitignored.
+// The copies are generated and gitignored. A test written by hand inside solution/ (day 5's first-test exercise,
+// whose solution is itself a test) starts with HAND_WRITTEN: it is never deleted and never overwritten by a copy.
 // Usage: node scripts/sync-solution-tests.mjs day-2   (defaults to day-1)
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -13,6 +14,8 @@ const isTest = (name) => /\.test(-d)?\.(js|ts|tsx)$/.test(name);
 const extensions = ['', '.js', '.ts', '.tsx', '.jsx', '/index.ts', '/index.tsx', '/index.js'];
 
 const exists = (path) => extensions.some((ext) => existsSync(path + ext));
+const HAND_WRITTEN = '// solution: written by hand';
+const isHandWritten = (path) => existsSync(path) && readFileSync(path, 'utf8').startsWith(HAND_WRITTEN);
 
 function testsIn(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -27,7 +30,7 @@ function clearCopies(dir) {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) clearCopies(path);
-    else if (isTest(name)) rmSync(path);
+    else if (isTest(name) && !isHandWritten(path)) rmSync(path);
   }
 }
 
@@ -45,6 +48,7 @@ for (const exercise of readdirSync(root)) {
 
   for (const test of testsIn(exerciseDir)) {
     const target = join(solutionDir, relative(exerciseDir, test));
+    if (isHandWritten(target)) continue;
     const source = readFileSync(test, 'utf8');
     const rewritten = source.replace(/(['"])(\.\.?\/[^'"]*)\1/g, (match, quote, specifier) => {
       const inSolution = resolve(dirname(target), specifier);

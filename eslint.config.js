@@ -25,7 +25,7 @@ export default tseslint.config(
   },
   // Day 2 onwards: the Rules of Hooks and the React Compiler checks, on every React file.
   {
-    files: ['day-2/**/*.{ts,tsx}', 'day-3/**/*.{ts,tsx}', 'day-4/**/*.{ts,tsx}'],
+    files: ['day-2/**/*.{ts,tsx}', 'day-3/**/*.{ts,tsx}', 'day-4/**/*.{ts,tsx}', 'day-5/**/*.{ts,tsx}'],
     ...reactHooks.configs.flat['recommended-latest'],
   },
 );

@@ -32,9 +32,16 @@
     "day4:lint": "eslint day-4/exercises",
     "day4:format": "prettier --write day-4/exercises",
     "day4:solutions": "node scripts/sync-solution-tests.mjs day-4 && vitest run --project day4-solutions",
-    "day4:lab:solution": "node scripts/day4-lab.mjs day-4/exercises/09-lab/solution"
+    "day4:lab:solution": "node scripts/day4-lab.mjs day-4/exercises/09-lab/solution",
+    "day5": "vitest --project day5",
+    "day5:lab": "vite day-5/exercises/09-lab",
+    "day5:lint": "eslint day-5/exercises",
+    "day5:format": "prettier --write day-5/exercises",
+    "day5:solutions": "node scripts/sync-solution-tests.mjs day-5 && vitest run --project day5-solutions",
+    "day5:lab:solution": "vite day-5/exercises/09-lab/solution"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.21",
     "@eslint/js": "^10.0.0",
     "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
