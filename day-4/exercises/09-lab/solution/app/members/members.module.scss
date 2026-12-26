@@ -1,0 +1,113 @@
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+
+  h1 {
+    margin: 0 auto 0 0;
+    font-size: 32px;
+  }
+
+  p {
+    margin: 0;
+    color: #5b6474;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e3e6eb;
+  border-radius: 10px;
+
+  label {
+    display: grid;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5b6474;
+  }
+
+  input,
+  select {
+    min-width: 220px;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    border: 1px solid #e3e6eb;
+    border-radius: 6px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: #5b6474;
+  background: #fff;
+  border: 1px dashed #e3e6eb;
+  border-radius: 10px;
+}
+
+/* 4. kontrol noktası için hazır sınıflar: bekleme iskeleti ve hata kutusu. */
+
+.skeleton {
+  composes: grid;
+  margin-top: 24px;
+
+  li {
+    height: 96px;
+    background: linear-gradient(90deg, #eceff3 0%, #f6f7f9 50%, #eceff3 100%);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    animation: shimmer 1.2s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.problem {
+  padding: 32px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #f0c7c7;
+  border-radius: 10px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: #5b6474;
+  }
+
+  button {
+    padding: 8px 14px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #0b4f8a;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+}
