@@ -2,6 +2,8 @@ import { day1Quiz } from '@quizzes/day-1';
 import { day2Quiz } from '@quizzes/day-2';
 import { day3Quiz } from '@quizzes/day-3';
 import { day4Quiz } from '@quizzes/day-4';
+import { day5Quiz } from '@quizzes/day-5';
+import { finalQuiz } from '@quizzes/final';
 import type { Quiz } from '@quizzes/types';
 import { Deck } from './deck/Deck';
 import { Presenter } from './deck/Presenter';
@@ -26,6 +28,8 @@ const QUIZZES: Record<string, Quiz> = {
   [day2Quiz.id]: day2Quiz,
   [day3Quiz.id]: day3Quiz,
   [day4Quiz.id]: day4Quiz,
+  [day5Quiz.id]: day5Quiz,
+  [finalQuiz.id]: finalQuiz,
 };
 
 export function App() {
@@ -76,6 +80,13 @@ function Home() {
             </span>
           </li>
         ))}
+        <li data-day={finalQuiz.id}>
+          <span className="home-day">1–4. gün</span>
+          <span className="home-title">Büyük quiz · {finalQuiz.questions.length} soru</span>
+          <span className="home-links">
+            <a href={`#/quiz/${finalQuiz.id}/1/0`}>Quiz</a>
+          </span>
+        </li>
       </ul>
       <dl className="home-keys">
         <dt>→ Boşluk PageDown</dt>
