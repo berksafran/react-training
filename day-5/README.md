@@ -66,6 +66,20 @@ Dört küçük, bağımsız parça: `forwardRef` yerine sıradan bir `ref` prop�
 
 Çalışan, hazır bir arama bileşeni. Test dosyasında bir örnek test ve dört `it.todo` var: her birini gerçek bir teste çeviriyorsunuz. Sorgu seçerken kullanıcının gördüğünden başlayın: önce rol, sonra etiket, sonra metin. Her testi bir kez kırmızı görün: bileşende bir şeyi bozun, test yakalıyor mu?
 
+### 11-bonus-rerender: re-render avı (birlikte)
+
+```bash
+npm run day5 -- 11      # testler
+npm run day5:bonus      # tarayıcıda (localhost:5174)
+```
+
+React 19 kullanmadan, 2. ve 3. günde öğrendiklerimizle ve sabahki memo bloğuyla çözülen dört re-render sorunu. Her bileşen kaçıncı kez render olduğunu ekranda yazıyor: önce sorunu tarayıcıda görüyoruz, sonra düzeltip sayaçların sakinleştiğini izliyoruz.
+
+1. **“Görünüm değişince işaretlediğim kişi kayboluyor.”** Satırların `key`’i her render’da değişiyor, React her seferinde satırları sıfırdan kuruyor.
+2. **“Departman değiştirince liste iki kez çiziliyor.”** Görünen kişiler effect içinde hesaplanıp state’e yazılıyor. Onları render sırasında hesaplıyoruz.
+3. **“Nota yazarken bütün pano yeniden çiziliyor.”** Notun state’i en üstte duruyor. Onu kullanan tek bileşene taşıyoruz.
+4. **“Satır `memo` ile sarılı ama yine de render oluyor.”** Satıra her render’da yeni bir nesne gidiyor. Nesne yerine bir boolean geçiyoruz.
+
 ## Uygulama: 09-lab
 
 ```bash

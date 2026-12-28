@@ -38,7 +38,9 @@
     "day5:lint": "eslint day-5/exercises",
     "day5:format": "prettier --write day-5/exercises",
     "day5:solutions": "node scripts/sync-solution-tests.mjs day-5 && vitest run --project day5-solutions",
-    "day5:lab:solution": "vite day-5/exercises/09-lab/solution"
+    "day5:lab:solution": "vite day-5/exercises/09-lab/solution",
+    "day5:bonus": "vite day-5/exercises/11-bonus-rerender",
+    "day5:bonus:solution": "vite day-5/exercises/11-bonus-rerender/solution"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
