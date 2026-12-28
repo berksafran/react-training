@@ -214,7 +214,22 @@ body.is-blank .audience { background: #000; }
 /* ---------- Demo ---------- */
 .demo-slide { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .demo-slide .heading { margin-bottom: 22px; }
-.demo-body { flex: 1; min-height: 0; }
+.demo-body { flex: 1; min-height: 0; position: relative; }
+/* Code view: a button beside the heading swaps the live demo for its code. */
+.demo-slide.has-code { position: relative; }
+.demo-slide.has-code .heading h2 { max-width: 1240px; }
+.demo-code-toggle { position: absolute; top: 6px; right: 0; font: 600 19px var(--sans); padding: 10px 18px; color: var(--signal); background: #fff; border: 2px solid var(--signal); border-radius: 10px; cursor: pointer; }
+.demo-code-toggle[aria-pressed='true'] { color: #fff; background: var(--signal); }
+.demo-live.is-hidden { visibility: hidden; }
+.demo-code { position: absolute; inset: 0; overflow: auto; display: flex; flex-direction: column; gap: 14px; background: var(--paper); animation: fade-up 200ms ease both; }
+.demo-code .compare-pane .code { max-width: 100%; }
+.demo-code > .compare-label { margin: 0; }
+.demo-code-tabs { display: flex; gap: 10px; }
+.demo-code-tab { display: flex; align-items: center; gap: 10px; font: 700 20px var(--sans); padding: 8px 16px; color: var(--mute); background: #fff; border: 2px solid var(--rule); border-radius: 10px; cursor: pointer; }
+.demo-code-tab::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.demo-code-tab--bad[aria-selected='true'] { color: var(--bad); border-color: var(--bad); }
+.demo-code-tab--good[aria-selected='true'] { color: var(--good); border-color: var(--good); }
+.demo-code-tab--neutral[aria-selected='true'] { color: var(--ink); border-color: var(--ink); }
 
 /* Memory diagram */
 .memory { display: grid; grid-template-columns: minmax(0, 1fr) 790px; gap: 36px; height: 100%; align-items: start; }
@@ -354,6 +369,7 @@ body.is-blank .audience { background: #000; }
 /* ---------- Quiz ---------- */
 .quiz { position: relative; width: 100%; height: 100%; padding: 36px 80px 64px; display: flex; flex-direction: column; }
 .quiz-count { font: 700 19px var(--mono); color: var(--signal); }
+/* Which day a question comes from, in a quiz that spans several days. */
 .quiz-prompt { font: 600 54px/1.15 var(--serif); letter-spacing: -0.015em; margin: 8px 0 34px; max-width: 1400px; text-wrap: balance; }
 .quiz-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; align-content: start; align-items: start; }
 .quiz.has-code .quiz-body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; }
@@ -414,6 +430,7 @@ body.is-blank .audience { background: #000; }
 .day-scope { display: contents; }
 [data-day='day-2'], [data-day='day-3'] { --day: #0b4f8a; }
 [data-day='day-4'], [data-day='day-5'] { --day: #c1121f; }
+[data-day='final'] { --day: #5b3c99; }
 
 /* ---------- Day 2 demos ---------- */
 /* SPA vs classic */

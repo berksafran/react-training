@@ -1,0 +1,97 @@
+/* Day 5 demos: memo (md), useDeferredValue (dv), useOptimistic (op), Activity (ac). */
+
+/* Switch buttons: one look for every day 5 demo. */
+.md-switches button, .dv-switches button, .op-switches button, .ac-switches button {
+  font: 600 19px var(--sans); padding: 10px 16px; border: 2px solid var(--rule); border-radius: 10px; background: #fff; cursor: pointer; text-align: left;
+}
+.md-switches button code, .dv-switches button code, .op-switches button code, .ac-switches button code { background: none; border: 0; padding: 0; font-size: 18px; }
+.md-switches button[aria-pressed='true'], .dv-switches button[aria-pressed='true'], .op-switches button[aria-pressed='true'], .ac-switches button[aria-pressed='true'] { background: var(--signal); border-color: var(--signal); color: #fff; }
+.md-switches button[aria-pressed='true'] code, .dv-switches button[aria-pressed='true'] code, .op-switches button[aria-pressed='true'] code, .ac-switches button[aria-pressed='true'] code { color: #fff; }
+
+/* ---------- memo ---------- */
+.md-demo { display: grid; grid-template-columns: 860px minmax(0, 1fr); gap: 44px; align-items: start; }
+.md-parent { display: grid; gap: 18px; padding: 16px 20px 22px; background: var(--panel); border: 2px solid #c4ccd8; border-radius: 14px; }
+.md-parent-head { display: flex; align-items: baseline; }
+.md-parent-head code { font-size: 19px; }
+.md-count { margin-left: auto; font: 700 20px var(--mono); color: var(--signal); }
+.md-note { display: grid; gap: 6px; font: 600 17px var(--sans); color: var(--mute); }
+.md-note input { font: 24px var(--sans); padding: 10px 14px; border: 2px solid var(--rule); border-radius: 10px; }
+.md-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.md-card { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: #fff; border: 2px solid #c4ccd8; border-radius: 12px; }
+.md-name { font-size: 23px; font-weight: 600; }
+.md-star { font-size: 32px; line-height: 1; color: #b86e00; background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.md-side { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.md-switches { display: grid; gap: 12px; }
+.md-verdict { margin: 0; padding: 4px 0 4px 20px; font-size: 25px; line-height: 1.45; border-left: 6px solid; }
+.md-verdict.is-bad { border-color: var(--bad); }
+.md-verdict.is-good { border-color: var(--good); }
+.md-reset { font: 600 16px var(--sans); color: var(--mute); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+
+/* ---------- useDeferredValue ---------- */
+.dv-demo { display: grid; gap: 20px; }
+.dv-switches { display: flex; gap: 12px; }
+.dv-search { display: grid; gap: 16px; }
+.dv-top { display: flex; align-items: end; gap: 40px; }
+.dv-field { display: grid; gap: 6px; font: 600 17px var(--sans); color: var(--mute); }
+.dv-field input { width: 520px; font: 28px var(--sans); padding: 10px 14px; border: 2px solid var(--rule); border-radius: 10px; }
+.dv-meter { margin: 0; display: grid; gap: 2px; }
+.dv-meter span { font: 600 17px var(--sans); color: var(--mute); }
+.dv-meter b { font: 700 44px var(--mono); color: var(--good); }
+.dv-meter b[data-slow='true'] { color: var(--bad); }
+.dv-results { transition: opacity 0.15s; }
+.dv-results.is-stale { opacity: 0.45; }
+.dv-count { margin: 0 0 8px; font: 700 18px var(--mono); color: var(--mute); }
+.dv-list { list-style: none; margin: 0; padding: 0; height: 380px; overflow: hidden; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 36px; gap: 6px; align-content: start; }
+.dv-list li { padding: 6px 10px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+
+/* ---------- useOptimistic and the shared log ---------- */
+.op-demo, .ac-demo { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 40px; align-items: start; }
+.op-main, .ac-main { display: grid; gap: 24px; }
+.op-switches, .ac-switches { display: flex; flex-wrap: wrap; gap: 12px; }
+.op-switches .op-fail { margin-left: auto; }
+.op-switches .op-fail[aria-pressed='true'] { background: var(--bad); border-color: var(--bad); }
+.op-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.op-row { display: flex; align-items: center; gap: 16px; padding: 14px 20px; font-size: 26px; font-weight: 600; background: #fff; border: 2px solid #c4ccd8; border-radius: 12px; }
+.op-wait { font: 500 18px var(--sans); color: var(--mute); }
+.op-star { margin-left: auto; font-size: 40px; line-height: 1; color: #b86e00; background: none; border: 0; cursor: pointer; padding: 0 4px; }
+.op-log { background: var(--console); color: var(--console-ink); border-radius: 12px; overflow: hidden; min-height: 340px; }
+.op-log-bar { margin: 0; padding: 10px 16px; font: 600 15px var(--sans); color: var(--console-mute); border-bottom: 1px solid #262d39; }
+.op-log ol { list-style: none; margin: 0; padding: 14px 18px; display: grid; gap: 8px; font: 19px var(--mono); }
+.op-log li { animation: fade-up 300ms ease both; }
+.op-log li.is-good { color: #7ddc9f; }
+.op-log li.is-bad { color: #ff8f8f; }
+
+/* ---------- Activity ---------- */
+.ac-tabs { display: grid; gap: 0; }
+.ac-tablist { display: flex; gap: 4px; border-bottom: 2px solid var(--rule); }
+.ac-tablist button { font: 600 22px var(--sans); padding: 10px 22px; background: none; border: 0; border-bottom: 4px solid transparent; margin-bottom: -2px; color: var(--mute); cursor: pointer; }
+.ac-tablist button[aria-selected='true'] { color: var(--signal); border-bottom-color: var(--signal); }
+.ac-panel { padding: 22px 4px; font-size: 22px; }
+.ac-panel p { margin: 0 0 6px; color: var(--mute); }
+.ac-panel .ac-name { font-size: 30px; font-weight: 700; color: var(--ink); }
+.ac-panel textarea { width: 100%; height: 170px; font: 22px var(--sans); padding: 12px 14px; border: 2px solid var(--rule); border-radius: 10px; resize: none; }
+
+/* ---------- useTransition: tabs (tt) and the async form (tf); they reuse the op- layout and log ---------- */
+.tt-body { min-height: 300px; transition: opacity 0.15s; }
+.tt-body.is-pending { opacity: 0.45; }
+.tt-dots { color: var(--mute); }
+.tt-fallback { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 300px; font: 600 22px var(--sans); color: var(--mute); }
+.tt-spinner { width: 28px; height: 28px; border: 4px solid var(--rule); border-top-color: var(--signal); border-radius: 50%; animation: tt-spin 0.8s linear infinite; }
+@keyframes tt-spin { to { transform: rotate(360deg); } }
+.tt-posts { list-style: none; margin: 0; padding: 22px 4px; display: grid; gap: 12px; }
+.tt-posts li { padding: 14px 18px; font-size: 22px; background: #fff; border: 2px solid #c4ccd8; border-radius: 12px; }
+.tt-photos { list-style: none; margin: 0; padding: 22px 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tt-photos li { display: flex; align-items: end; height: 110px; padding: 10px 14px; font: 600 19px var(--sans); color: #fff; border-radius: 12px; background: linear-gradient(135deg, hsl(var(--hue) 55% 52%), hsl(calc(var(--hue) + 40) 60% 38%)); }
+.tt-flashes { color: #ff8f8f; }
+
+.tf-form { display: grid; gap: 18px; justify-items: start; }
+.tf-field { display: grid; gap: 6px; font: 600 17px var(--sans); color: var(--mute); }
+.tf-field input { width: 520px; font: 26px var(--sans); padding: 10px 14px; border: 2px solid var(--rule); border-radius: 10px; }
+.tf-submit { font: 600 24px var(--sans); padding: 12px 26px; color: #fff; background: var(--signal); border: 0; border-radius: 10px; cursor: pointer; }
+.tf-submit:disabled { opacity: 0.55; cursor: default; }
+.tf-error { margin: 0; font-size: 22px; font-weight: 600; color: var(--bad); }
+.tf-sent p { margin: 0 0 8px; font: 700 18px var(--mono); color: var(--mute); }
+.tf-sent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tf-sent li { padding: 8px 14px; font-size: 21px; background: #fff; border: 2px solid #c4ccd8; border-radius: 10px; }
+.tf-sent li.is-repeat { border-color: var(--bad); }
+.tf-sent li span { color: var(--bad); font-weight: 600; }

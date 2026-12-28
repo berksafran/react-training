@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { Slide } from '../deck/types';
 import { Code, type Annotation } from './Code';
 import type { CodeLang } from './highlighter';
@@ -257,17 +257,123 @@ export function predictSlide(
   };
 }
 
+/** One version of a demo's code. Two versions become tabs, labelled like the demo's two switches. */
+export type DemoCodePane = CodeSpec & { label: string; tone?: 'bad' | 'good' | 'neutral' };
+
+/** The biggest size at which the pane still fits the demo area without scrolling. */
+function paneSize(pane: DemoCodePane): NonNullable<CodeSpec['size']> {
+  if (pane.size) return pane.size;
+  const lines = pane.code.trim().split('\n').length;
+  if (lines <= 12) return 'md';
+  if (lines <= 15) return 'sm';
+  return 'xs';
+}
+
+/**
+ * The frame of a demo slide. With `code`, a button swaps the live demo for its code; the demo stays
+ * mounted underneath, so its state is still there when we come back. Escape closes the code view.
+ */
+function DemoFrame({
+  heading,
+  lead,
+  code,
+  children,
+}: {
+  heading: ReactNode;
+  lead?: ReactNode;
+  code?: DemoCodePane[];
+  children: ReactNode;
+}) {
+  const [showCode, setShowCode] = useState(false);
+  const [active, setActive] = useState(0);
+  const pane = code?.[active];
+
+  useEffect(() => {
+    if (!showCode) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowCode(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showCode]);
+
+  return (
+    <div className={`demo-slide${code ? ' has-code' : ''}${showCode ? ' is-code' : ''}`}>
+      {/* The lead tells the room what to do with the live demo; the code view needs the room instead. */}
+      <Heading lead={showCode ? undefined : lead}>{heading}</Heading>
+      {code && (
+        <button
+          type="button"
+          className="demo-code-toggle"
+          aria-pressed={showCode}
+          onClick={() => setShowCode((value) => !value)}
+        >
+          {showCode ? 'Demoya dön' : 'Kodu göster'}
+        </button>
+      )}
+      <div className="demo-body">
+        <div className={`demo-live${showCode ? ' is-hidden' : ''}`} inert={showCode}>
+          {children}
+        </div>
+        {code && pane && showCode && (
+          <div className="demo-code">
+            {code.length > 1 ? (
+              <div className="demo-code-tabs" role="tablist" aria-label="Kod">
+                {code.map((item, index) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === active}
+                    className={`demo-code-tab demo-code-tab--${item.tone ?? 'neutral'}`}
+                    onClick={() => setActive(index)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className={`compare-label compare-label--${pane.tone ?? 'neutral'}`}>{pane.label}</p>
+            )}
+            <div className={`compare-pane compare-pane--${pane.tone ?? 'neutral'}`}>
+              {/* Local boundary: the highlighter may still be loading, and the deck's own boundary would blank the slide. */}
+              <Suspense fallback={null}>
+                <Code
+                  key={active}
+                  code={pane.code}
+                  lang={pane.lang ?? 'tsx'}
+                  focus={pane.focus}
+                  annotations={pane.annotations}
+                  filename={pane.filename}
+                  size={paneSize(pane)}
+                />
+              </Suspense>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function demoSlide(
-  base: Base & { heading?: ReactNode; lead?: ReactNode; steps: number; render: (step: number) => ReactNode },
+  base: Base & {
+    heading?: ReactNode;
+    lead?: ReactNode;
+    steps: number;
+    render: (step: number) => ReactNode;
+    /** The demo's code, shown behind a button. One version, or two (before/after) as tabs. */
+    code?: DemoCodePane[];
+  },
 ): Slide {
   return {
     ...base,
     kind: 'demo',
     render: (step) => (
-      <div className="demo-slide">
-        <Heading lead={base.lead}>{base.heading ?? base.title}</Heading>
-        <div className="demo-body">{base.render(step)}</div>
-      </div>
+      // Keyed by slide: two demo slides in a row must not share the open/closed state.
+      <DemoFrame key={base.id} heading={base.heading ?? base.title} lead={base.lead} code={base.code}>
+        {base.render(step)}
+      </DemoFrame>
     ),
   };
 }

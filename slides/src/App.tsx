@@ -11,6 +11,7 @@ import { day1 } from './days/day-1';
 import { day2 } from './days/day-2';
 import { day3 } from './days/day-3';
 import { day4 } from './days/day-4';
+import { day5 } from './days/day-5';
 import { QuizScreen } from './quiz/QuizScreen';
 
 const DECKS: Record<string, DeckDefinition> = {
@@ -18,6 +19,7 @@ const DECKS: Record<string, DeckDefinition> = {
   [day2.id]: day2,
   [day3.id]: day3,
   [day4.id]: day4,
+  [day5.id]: day5,
 };
 const QUIZZES: Record<string, Quiz> = {
   [day1Quiz.id]: day1Quiz,
